@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "note": "吉克普林滑雪场海拔带语义定义。具体海拔数值在实地测量后确认，当前为行业惯例估算值。",
+    "reference": "EAWS elevation band standard: ALP / TL / BTL",
+    "site": "吉克普林滑雪场 (Jikepulin Ski Resort)",
+    "coordinateReference": "WGS84"
+  },
+  "zone": {
+    "alpine": {
+      "abbr": "ALP",
+      "label": "高山带",
+      "label_en": "Alpine",
+      "range_m": "> 2200",
+      "range_label": "海拔 2200m 以上",
+      "color": "#93c5fd",
+      "description": "林线以上开放高山地形，雪崩暴露最高",
+      "description_en": "Open alpine terrain above treeline, maximum avalanche exposure",
+      "forecast_relevance": "ALP 海拔危险等级来自 Forecasts.danger_alp 字段"
+    },
+    "near-treeline": {
+      "abbr": "NTL",
+      "label": "林线附近",
+      "label_en": "Near Treeline",
+      "range_m": "1800–2200",
+      "range_label": "海拔 1800–2200m",
+      "color": "#86efac",
+      "description": "过渡地带，地形变化复杂，季节性暴露高",
+      "description_en": "Transition zone with complex terrain, seasonally high exposure",
+      "forecast_relevance": "NTL 海拔危险等级来自 Forecasts.danger_tl 字段"
+    },
+    "below-treeline": {
+      "abbr": "BTL",
+      "label": "林线以下",
+      "label_en": "Below Treeline",
+      "range_m": "< 1800",
+      "range_label": "海拔 1800m 以下",
+      "color": "#fde68a",
+      "description": "有林地遮蔽，相对较低风险，但沟谷仍有雪崩通道",
+      "description_en": "Sheltered by trees, relatively lower risk, but gully runout zones remain",
+      "forecast_relevance": "BTL 海拔危险等级来自 Forecasts.danger_btl 字段"
+    }
+  },
+  "display": {
+    "order": ["alpine", "near-treeline", "below-treeline"],
+    "defaultShowAll": true,
+    "tooltipRequired": true
+  }
+}

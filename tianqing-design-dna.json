@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "name": "Konyu Tianqing Theme DNA",
+    "description": "A Tianqing-led alpine operating-system palette for Konyu. Built for route guide, forecast, classroom, and quiz surfaces while preserving EAWS avalanche danger colors as immutable domain-critical standards.",
+    "source_references": [
+      "/Users/jianglin/Documents/New project/ava-beta-05/design-system/tokens/alpine-light.md",
+      "/Users/jianglin/Documents/New project/ava-beta-05/design-system/tokens/colors.json",
+      "/Users/jianglin/Documents/New project/ava-beta-05/konyu-web/app/assets/css/main.css",
+      "/Users/jianglin/Documents/New project/ava-beta-05/konyu-web/app/pages/guidebook.vue",
+      "/Users/jianglin/Documents/New project/ava-beta-05/konyu-web/app/pages/classroom/index.vue",
+      "/Users/jianglin/Documents/New project/ava-beta-05/konyu-web/app/pages/quiz/index.vue",
+      "/Users/jianglin/Documents/New project/ava-beta-05/konyu-web/app/pages/manage/index.vue"
+    ],
+    "created_at": "2026-06-09"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "analogous",
+      "primary": {
+        "hex": "#1D78C2",
+        "role": "Primary operating color for navigation, active controls, links, progress, and high-confidence calls to action."
+      },
+      "secondary": {
+        "hex": "#0F766E",
+        "role": "Secondary alpine mineral tone for map overlays, secondary emphasis, and contextual data layers."
+      },
+      "accent": {
+        "hex": "#D7A64A",
+        "role": "Warm alpine sun accent for highlights, learning prompts, featured metrics, and gentle action emphasis."
+      },
+      "neutral": {
+        "scale": [
+          "#F5F9FC",
+          "#EDF4F9",
+          "#DDE8F1",
+          "#C8D6E2",
+          "#94A7B8",
+          "#667A8C",
+          "#41576A",
+          "#1B3142"
+        ],
+        "usage": "Cool blue-gray neutrals. Use the light end for surface layering and the dark end for primary text, data emphasis, and information scaffolding."
+      },
+      "semantic": {
+        "success": "#0F8B6F",
+        "warning": "#C5892F",
+        "error": "#C94B4B",
+        "info": "#2D8CD6"
+      },
+      "surface": {
+        "background": "#F5F9FC",
+        "card": "#FCFEFF",
+        "elevated": "#EAF3FA"
+      },
+      "contrast_strategy": "dark-on-light dominant"
+    },
+    "typography": {
+      "type_scale": {
+        "display": {
+          "size": "clamp(34px, 5vw, 58px)",
+          "weight": "800",
+          "line_height": "1.02",
+          "tracking": "-0.03em"
+        },
+        "heading_1": {
+          "size": "32px",
+          "weight": "800",
+          "line_height": "1.08",
+          "tracking": "-0.025em"
+        },
+        "heading_2": {
+          "size": "24px",
+          "weight": "800",
+          "line_height": "1.14",
+          "tracking": "-0.02em"
+        },
+        "heading_3": {
+          "size": "18px",
+          "weight": "750",
+          "line_height": "1.22",
+          "tracking": "-0.01em"
+        },
+        "body": {
+          "size": "16px",
+          "weight": "400",
+          "line_height": "1.8",
+          "tracking": "0.01em"
+        },
+        "body_small": {
+          "size": "14px",
+          "weight": "400",
+          "line_height": "1.75",
+          "tracking": "0.01em"
+        },
+        "caption": {
+          "size": "12px",
+          "weight": "500",
+          "line_height": "1.6",
+          "tracking": "0.01em"
+        },
+        "overline": {
+          "size": "11px",
+          "weight": "600",
+          "line_height": "1.4",
+          "tracking": "0.16em"
+        }
+      },
+      "font_families": {
+        "heading": "'Noto Serif SC', 'Songti SC', 'SimSun', serif",
+        "body": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif",
+        "mono": "'JetBrains Mono', 'SF Mono', ui-monospace, monospace"
+      },
+      "font_style_notes": "Classical serif headlines paired with highly legible sans UI text. The mix should feel editorial and alpine, not generic SaaS."
+    },
+    "spacing": {
+      "base_unit": "4px",
+      "scale": [
+        "4px",
+        "8px",
+        "12px",
+        "16px",
+        "20px",
+        "24px",
+        "32px",
+        "40px",
+        "48px",
+        "64px"
+      ],
+      "content_density": "comfortable",
+      "section_rhythm": "Large hero sections and dashboard bands use 24-32px internal spacing, while text-led cards use 16-20px rhythm to keep reading calm but data-dense."
+    },
+    "layout": {
+      "grid_system": "Fluid 12-column desktop system with 1-column mobile collapse and card-first modular sections.",
+      "max_content_width": "1400px",
+      "columns": "1-3 adaptive columns depending on content type",
+      "gutter": "24px",
+      "breakpoints": [
+        "640px",
+        "768px",
+        "1024px",
+        "1280px"
+      ],
+      "alignment_tendency": "mixed"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "6px",
+        "medium": "10px",
+        "large": "14px",
+        "pill": "9999px"
+      },
+      "border_usage": "subtle 1px",
+      "divider_style": "cold blue-gray separators with low contrast and restrained line weight"
+    },
+    "elevation": {
+      "shadow_style": "soft diffused",
+      "levels": {
+        "low": "0 1px 2px rgba(17, 49, 76, 0.05)",
+        "medium": "0 10px 28px rgba(17, 49, 76, 0.10)",
+        "high": "0 18px 44px rgba(17, 49, 76, 0.16)"
+      },
+      "depth_cues": "shadows"
+    },
+    "iconography": {
+      "style": "lucide linear outline",
+      "stroke_weight": "1.75px",
+      "size_scale": "14px / 16px / 20px / 24px",
+      "preferred_set": "Lucide icons and sparse geometric markers"
+    },
+    "motion": {
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "duration_scale": {
+        "micro": "160ms",
+        "normal": "240ms",
+        "macro": "380ms"
+      },
+      "entrance_pattern": "soft rise with opacity fade",
+      "exit_pattern": "fade-subtle",
+      "philosophy": "minimal functional"
+    },
+    "components": {
+      "button_style": "Rounded 10px surfaces with calm fill states, restrained borders, and strong text contrast. Primary uses Tianqing; secondary uses cold white-blue surfaces.",
+      "input_style": "Thin cold border, white card fill, clear focus ring in softened Tianqing, no heavy glow.",
+      "card_style": "Bright elevated cards with crisp borders, cool shadows, editorial headings, and roomy padding.",
+      "navigation_pattern": "Top navigation with large page hero, lightweight pill filters, and section-level stat bands.",
+      "modal_style": "Bright sheet-like surface with gentle blur and clear header hierarchy, avoiding dark glass gimmicks.",
+      "list_style": "Card rows or editorial blocks with readable metadata chips and explicit route/context grouping.",
+      "component_notes": "Forecast, route guide, classroom, and quiz should feel like one operating system: calm, precise, field-ready, and visually alpine."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": [
+        "clear",
+        "cold-light",
+        "trustworthy",
+        "measured",
+        "field-ready"
+      ],
+      "visual_metaphor": "Glacier sky over snowfield instrumentation",
+      "era_influence": "Contemporary alpine data editorial",
+      "genre": "mountain operations system",
+      "personality_traits": [
+        "calm",
+        "disciplined",
+        "literate",
+        "observant",
+        "credible"
+      ],
+      "adjectives": [
+        "crisp",
+        "airy",
+        "technical",
+        "warmly human",
+        "non-generic"
+      ]
+    },
+    "visual_language": {
+      "complexity": "moderate",
+      "ornamentation": "subtle accents",
+      "whitespace_usage": "generous around major blocks, tighter inside dense operational cards",
+      "visual_weight_distribution": "top-heavy hero with evenly distributed card weight underneath",
+      "focal_strategy": "progressive reveal",
+      "contrast_level": "measured high contrast with soft surfaces",
+      "texture_usage": "very light atmospheric gradients and frosted sheets, no heavy noise"
+    },
+    "composition": {
+      "hierarchy_method": "typographic hierarchy",
+      "balance_type": "asymmetric",
+      "flow_direction": "top-to-bottom with left-to-right decision scanning",
+      "grouping_strategy": "cards organized by operational intent and training sequence",
+      "negative_space_role": "lets dense information breathe and separates decision contexts"
+    },
+    "imagery": {
+      "photo_treatment": "cool, bright, documentary alpine imagery with restrained overlays",
+      "illustration_style": "minimal line icons and map-like abstractions",
+      "graphic_elements": "soft Tianqing gradients, metric bands, route chips, status blocks",
+      "pattern_usage": "very sparse contour-line and atmosphere motifs",
+      "image_shape": "rectangular or gently rounded cards"
+    },
+    "interaction_feel": {
+      "feedback_style": "clear but restrained",
+      "hover_behavior": "lift slightly, deepen border, brighten surface",
+      "transition_personality": "smooth glide",
+      "loading_style": "soft shimmer and progress bands",
+      "microinteraction_density": "moderate"
+    },
+    "brand_voice_in_ui": {
+      "tone": "professional with field empathy",
+      "formality": "semi-formal",
+      "cta_style": "direct imperative",
+      "empty_state_approach": "calm operational guidance instead of cute copy",
+      "error_tone": "clear, practical, never alarmist unless safety-critical"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "subtle-accent",
+      "performance_tier": "lightweight",
+      "fallback_strategy": "reduce to CSS",
+      "primary_technology": "CSS only"
+    },
+    "background_effects": {
+      "type": "mesh-gradient",
+      "description": "Large soft Tianqing-to-white atmospheric gradients behind hero bands and theme previews.",
+      "technology": "CSS gradients",
+      "params": {
+        "color_palette": [
+          "#F5F9FC",
+          "#D9ECFB",
+          "#B7DCF5",
+          "#1D78C2"
+        ],
+        "speed": "static",
+        "density": "low",
+        "opacity": "0.9",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "none",
+      "description": "No floating particles; the product should not feel playful or decorative in operational contexts.",
+      "technology": "none",
+      "params": {
+        "count": "0",
+        "shape": "none",
+        "size_range": "0",
+        "movement_pattern": "none",
+        "color_behavior": "none",
+        "interaction": "none",
+        "spawn_area": "none"
+      }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "none",
+      "description": "No 3D hero model in the core system palette showcase; emphasis stays on token clarity and UI applicability.",
+      "technology": "none",
+      "params": {
+        "renderer": "none",
+        "lighting": "none",
+        "camera": "none",
+        "materials": "none",
+        "geometry": "none",
+        "post_processing": [],
+        "interaction_model": "none"
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "No shader distortion. Trust and readability are more important than spectacle.",
+      "technology": "none",
+      "params": {
+        "uniforms": [],
+        "vertex_manipulation": "none",
+        "fragment_output": "none",
+        "noise_type": "none",
+        "distortion": "none"
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": "0",
+        "depth_range": "0",
+        "speed_curve": "none"
+      },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "trigger_points": "12% viewport entry",
+        "animation_type": "fade-up",
+        "scrub_behavior": "triggered"
+      },
+      "scroll_morphing": {
+        "enabled": false,
+        "description": "No scroll morphing in the base design system showcase."
+      }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "Typography carries identity through scale and type pairing rather than animated text tricks.",
+      "technology": "CSS",
+      "params": {
+        "split_strategy": "none",
+        "animation_per_unit": "none",
+        "stagger": "0",
+        "effect_style": "none"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "Default cursor keeps the tool reliable and accessible.",
+      "params": {
+        "shape": "default",
+        "size": "default",
+        "blend_mode": "normal",
+        "trail": "none",
+        "interaction_zone": "none"
+      }
+    },
+    "image_effects": {
+      "type": "reveal-clip",
+      "description": "Image or preview cards may use soft masked gradients and hover lift, but no destructive distortion.",
+      "technology": "CSS",
+      "params": {
+        "filter_pipeline": "cool brightness lift with soft atmospheric overlay",
+        "hover_transform": "translateY(-2px)",
+        "reveal_animation": "fade-up",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": true,
+      "style": "frosted-layers",
+      "params": {
+        "blur_radius": "14px",
+        "transparency": "0.78",
+        "border_treatment": "1px cool white-blue edge",
+        "shadow_type": "soft diffused",
+        "light_source_angle": "top-left"
+      }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "none",
+      "description": "No canvas drawings in the base palette system. Keep implementation portable between app and web.",
+      "technology": "none",
+      "params": {
+        "draw_method": "none",
+        "animation_loop": "none",
+        "color_scheme": "none",
+        "responsiveness": "none",
+        "interaction": "none"
+      }
+    },
+    "svg_animations": {
+      "enabled": true,
+      "type": "decorative-loop",
+      "description": "Tiny looped line accents and token swatches may use SVG icon motion or outline emphasis.",
+      "params": {
+        "animation_method": "CSS/SVG transform",
+        "path_morphing": "none",
+        "stroke_animation": "subtle highlight pulse",
+        "filter_effects": "none"
+      }
+    },
+    "composite_notes": "The system should feel like alpine light entering an operations room: bright enough for confidence, cool enough for technical work, and warm enough in accent moments to avoid sterile SaaS blandness. EAWS danger colors remain untouched and sit outside theme mutation."
+  }
+}

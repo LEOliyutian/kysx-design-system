@@ -1,0 +1,186 @@
+{
+  "_meta": {
+    "colorSpace": "oklch",
+    "format": "{ value, dark?, comment }",
+    "note": "语义界面色——命名反映用途（操作意图），不反映视觉颜色。这不是 Tailwind 色板，是 Konyu 的操作系统色彩语言。",
+    "migration": "此文件替代旧的 color.json，命名体系从视觉描述升级为领域语义",
+    "avalancheColors": "EAWS 危险等级色在 tokens/avalanche.json 中，不在此文件"
+  },
+  "ui": {
+    "surface": {
+      "value": "oklch(0.963 0.007 248)",
+      "dark": "oklch(0.155 0.013 245)",
+      "comment": "主界面背景——蓝灰中性，亮色极浅冷蓝灰，暗色深蓝灰（均非纯白/纯黑）"
+    },
+    "on-surface": {
+      "value": "oklch(0.175 0.012 250)",
+      "dark": "oklch(0.936 0.007 248)",
+      "comment": "主界面上的文字——深蓝灰（非纯黑），关键信息最高对比度"
+    },
+    "panel": {
+      "value": "oklch(0.985 0.004 248)",
+      "dark": "oklch(0.200 0.013 245)",
+      "comment": "操作面板背景——比 surface 略亮，形成层次感"
+    },
+    "on-panel": {
+      "value": "oklch(0.175 0.012 250)",
+      "dark": "oklch(0.936 0.007 248)",
+      "comment": "面板内文字"
+    },
+    "overlay": {
+      "value": "oklch(0.985 0.004 248)",
+      "dark": "oklch(0.200 0.013 245)",
+      "comment": "浮层背景——下拉菜单、弹出面板、工具提示"
+    },
+    "on-overlay": {
+      "value": "oklch(0.175 0.012 250)",
+      "dark": "oklch(0.936 0.007 248)",
+      "comment": "浮层文字"
+    },
+    "action": {
+      "value": "oklch(0.265 0.055 255)",
+      "dark": "oklch(0.725 0.120 195)",
+      "comment": "主操作色——亮色深蓝石板，暗色克制冰蓝。与 EAWS 5色系无冲突"
+    },
+    "on-action": {
+      "value": "oklch(0.985 0.004 248)",
+      "dark": "oklch(0.155 0.013 245)",
+      "comment": "主操作色上的文字"
+    },
+    "secondary-action": {
+      "value": "oklch(0.940 0.008 248)",
+      "dark": "oklch(0.225 0.013 245)",
+      "comment": "次要操作——取消、返回、导出。低视觉权重"
+    },
+    "on-secondary-action": {
+      "value": "oklch(0.265 0.055 255)",
+      "dark": "oklch(0.936 0.007 248)",
+      "comment": "次要操作文字"
+    },
+    "subtle": {
+      "value": "oklch(0.940 0.008 248)",
+      "dark": "oklch(0.225 0.013 245)",
+      "comment": "弱化背景——非关键信息区域、辅助面板"
+    },
+    "on-subtle": {
+      "value": "oklch(0.520 0.015 250)",
+      "dark": "oklch(0.635 0.012 248)",
+      "comment": "辅助文字——标签、时间戳、次要说明。不得用于危险等级或关键数值"
+    },
+    "hover": {
+      "value": "oklch(0.940 0.008 248)",
+      "dark": "oklch(0.225 0.013 245)",
+      "comment": "交互悬停高亮——列表行、可点击区域的 hover 状态"
+    },
+    "on-hover": {
+      "value": "oklch(0.265 0.055 255)",
+      "dark": "oklch(0.936 0.007 248)",
+      "comment": "hover 状态文字"
+    },
+    "divider": {
+      "value": "oklch(0.890 0.010 248)",
+      "dark": "oklch(1 0 0 / 8%)",
+      "comment": "分割线——面板边框、列表分隔。细腻，带冷蓝调"
+    },
+    "field-border": {
+      "value": "oklch(0.890 0.010 248)",
+      "dark": "oklch(1 0 0 / 10%)",
+      "comment": "输入框边框"
+    },
+    "focus-ring": {
+      "value": "oklch(0.520 0.015 250)",
+      "dark": "oklch(0.635 0.012 248)",
+      "comment": "焦点环——键盘导航必需。不得移除"
+    },
+    "operational-alert": {
+      "value": "oklch(0.577 0.245 27.325)",
+      "dark": "oklch(0.704 0.191 22.216)",
+      "comment": "操作性警告——危险操作按钮（删除、强制覆盖）。注意：不是 EAWS 危险等级色"
+    },
+    "on-operational-alert": {
+      "value": "oklch(0.985 0 0)",
+      "dark": "oklch(0.985 0 0)",
+      "comment": "操作警告上的文字"
+    },
+    "status-ok": {
+      "value": "oklch(0.596 0.163 163.225)",
+      "dark": "oklch(0.596 0.163 163.225)",
+      "comment": "系统状态正常——API 连接、数据同步成功、表单验证通过"
+    },
+    "status-caution": {
+      "value": "oklch(0.828 0.189 84.429)",
+      "dark": "oklch(0.828 0.189 84.429)",
+      "comment": "系统状态谨慎——数据过期、连接缓慢、未验证数据。不得与 danger-moderate 混用"
+    },
+    "status-error": {
+      "value": "oklch(0.577 0.245 27.325)",
+      "dark": "oklch(0.704 0.191 22.216)",
+      "comment": "系统错误——API 失败、表单验证错误、网络中断"
+    },
+    "sidebar": {
+      "value": "oklch(0.952 0.008 248)",
+      "dark": "oklch(0.178 0.013 245)",
+      "comment": "侧边导航栏背景——比 surface 稍深，工具导向，GIS 风格"
+    },
+    "on-sidebar": {
+      "value": "oklch(0.175 0.012 250)",
+      "dark": "oklch(0.936 0.007 248)",
+      "comment": "侧边栏文字"
+    },
+    "sidebar-action": {
+      "value": "oklch(0.265 0.055 255)",
+      "dark": "oklch(0.725 0.120 195)",
+      "comment": "侧边栏活动项——与主 action 色一致，冰蓝呼应地图/GIS 视觉语言"
+    },
+    "on-sidebar-action": {
+      "value": "oklch(0.985 0.004 248)",
+      "dark": "oklch(0.155 0.013 245)",
+      "comment": "侧边栏活动项文字"
+    },
+    "sidebar-hover": {
+      "value": "oklch(0.940 0.008 248)",
+      "dark": "oklch(0.225 0.013 245)",
+      "comment": "侧边栏 hover 高亮"
+    },
+    "sidebar-divider": {
+      "value": "oklch(0.890 0.010 248)",
+      "dark": "oklch(1 0 0 / 8%)",
+      "comment": "侧边栏分割线"
+    }
+  },
+  "chart": {
+    "1": {
+      "value": "oklch(0.646 0.222 41.116)",
+      "dark": "oklch(0.488 0.243 264.376)",
+      "comment": "图表色1——气温曲线、降雪量柱状"
+    },
+    "2": {
+      "value": "oklch(0.6 0.118 184.704)",
+      "dark": "oklch(0.696 0.17 162.48)",
+      "comment": "图表色2"
+    },
+    "3": {
+      "value": "oklch(0.398 0.07 227.392)",
+      "dark": "oklch(0.769 0.188 70.067)",
+      "comment": "图表色3"
+    },
+    "4": {
+      "value": "oklch(0.828 0.189 84.429)",
+      "dark": "oklch(0.627 0.265 303.9)",
+      "comment": "图表色4"
+    },
+    "5": {
+      "value": "oklch(0.769 0.188 70.067)",
+      "dark": "oklch(0.645 0.246 16.439)",
+      "comment": "图表色5"
+    }
+  },
+  "radius": {
+    "base": "0.625rem",
+    "sm": "calc(0.625rem - 4px)",
+    "md": "calc(0.625rem - 2px)",
+    "lg": "0.625rem",
+    "xl": "calc(0.625rem + 4px)",
+    "comment": "圆角控制：克制的圆角，不超过 base 值。禁止全圆角（pill）用于操作面板"
+  }
+}

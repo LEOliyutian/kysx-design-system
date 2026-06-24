@@ -1,0 +1,137 @@
+{
+  "_meta": {
+    "standard": "EAWS — European Avalanche Warning Services",
+    "source": "https://www.avalanches.org/eurac/",
+    "criticality": "HIGHEST — these tokens define the operational domain language of Konyu",
+    "colorFormat": "hex (not OKLCh)",
+    "colorPolicy": "These are international industry standard colors. They MUST NOT be converted, adjusted, or themeable. They appear on physical signs, international bulletins, and rescue equipment. Any deviation breaks interoperability with the global avalanche safety community.",
+    "lastVerified": "2026-05-11"
+  },
+  "danger": {
+    "low": {
+      "value": "#78b943",
+      "level": 1,
+      "label": "低",
+      "label_en": "Low",
+      "description": "自然和人为触发均不可能",
+      "description_en": "Natural and human-triggered avalanches are unlikely",
+      "travelAdvice_en": "Generally safe avalanche conditions. Watch for unstable snow on isolated steep terrain."
+    },
+    "moderate": {
+      "value": "#f5d327",
+      "level": 2,
+      "label": "中",
+      "label_en": "Moderate",
+      "description": "在特定地形上可能人为触发",
+      "description_en": "Human-triggered avalanches are possible on some steep terrain",
+      "travelAdvice_en": "Heightened avalanche conditions. Evaluate snow and terrain carefully; identify features of concern."
+    },
+    "considerable": {
+      "value": "#f08533",
+      "level": 3,
+      "label": "较高",
+      "label_en": "Considerable",
+      "description": "在多处地形上可能人为触发，也可能自然触发",
+      "description_en": "Human-triggered avalanches are likely on some steep terrain; natural avalanches are possible",
+      "travelAdvice_en": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+    },
+    "high": {
+      "value": "#d64545",
+      "level": 4,
+      "label": "高",
+      "label_en": "High",
+      "description": "在大多数地形上很可能自然和人为触发",
+      "description_en": "Natural and human-triggered avalanches are likely on most steep terrain",
+      "travelAdvice_en": "Very dangerous avalanche conditions. Travel in avalanche terrain is not recommended."
+    },
+    "extreme": {
+      "value": "#5e2d79",
+      "level": 5,
+      "label": "极高",
+      "label_en": "Extreme",
+      "description": "大型自然雪崩可能在平缓地形上发生，造成严重破坏",
+      "description_en": "Large natural avalanches expected on steep terrain; some may reach valley floor",
+      "travelAdvice_en": "Extraordinarily dangerous avalanche conditions. Avoid all avalanche terrain."
+    }
+  },
+  "problem": {
+    "wind-slab": {
+      "id": "WS",
+      "label": "风板",
+      "label_en": "Wind Slab",
+      "description_en": "Avalanche problem caused by snow transported by wind",
+      "icon_hint": "wind arrow + slab outline"
+    },
+    "storm-slab": {
+      "id": "SS",
+      "label": "风暴板",
+      "label_en": "Storm Slab",
+      "description_en": "Avalanche problem caused by new snow loading",
+      "icon_hint": "cloud + slab"
+    },
+    "persistent-slab": {
+      "id": "PS",
+      "label": "持续弱层",
+      "label_en": "Persistent Slab",
+      "description_en": "Avalanche problem caused by a persistent weak layer buried under cohesive snow",
+      "icon_hint": "layered snowpack with marked weak layer"
+    },
+    "deep-persistent-slab": {
+      "id": "DPS",
+      "label": "深层持续弱层",
+      "label_en": "Deep Persistent Slab",
+      "description_en": "Buried weak layers deep in the snowpack; very large avalanche potential",
+      "icon_hint": "deep layered snowpack"
+    },
+    "wet-avalanche": {
+      "id": "WA",
+      "label": "湿雪崩",
+      "label_en": "Wet Avalanche",
+      "description_en": "Avalanche triggered by liquid water weakening snow structure",
+      "icon_hint": "water drop + snow"
+    },
+    "cornice": {
+      "id": "CO",
+      "label": "雪檐",
+      "label_en": "Cornice",
+      "description_en": "Overhanging mass of wind-deposited snow at ridge crests",
+      "icon_hint": "ridge with overhanging cornice"
+    },
+    "glide-avalanche": {
+      "id": "GA",
+      "label": "滑动雪崩",
+      "label_en": "Glide Avalanche",
+      "description_en": "Full-depth avalanche where the entire snowpack slides on the ground",
+      "icon_hint": "full depth slab on slope"
+    }
+  },
+  "aspect": {
+    "N":  { "label": "北",  "degrees": 0,   "label_en": "North" },
+    "NE": { "label": "东北", "degrees": 45,  "label_en": "Northeast" },
+    "E":  { "label": "东",  "degrees": 90,  "label_en": "East" },
+    "SE": { "label": "东南", "degrees": 135, "label_en": "Southeast" },
+    "S":  { "label": "南",  "degrees": 180, "label_en": "South" },
+    "SW": { "label": "西南", "degrees": 225, "label_en": "Southwest" },
+    "W":  { "label": "西",  "degrees": 270, "label_en": "West" },
+    "NW": { "label": "西北", "degrees": 315, "label_en": "Northwest" }
+  },
+  "likelihood": {
+    "unlikely":       { "value": 1, "label": "不可能",   "label_en": "Unlikely" },
+    "possible":       { "value": 2, "label": "可能",     "label_en": "Possible" },
+    "likely":         { "value": 3, "label": "很可能",   "label_en": "Likely" },
+    "very-likely":    { "value": 4, "label": "极有可能", "label_en": "Very Likely" },
+    "almost-certain": { "value": 5, "label": "几乎确定", "label_en": "Almost Certain" }
+  },
+  "size": {
+    "small":     { "value": 1, "label": "小",   "label_en": "Small",     "description_en": "Relatively harmless to people" },
+    "medium":    { "value": 2, "label": "中",   "label_en": "Medium",    "description_en": "Could bury, injure, or kill a person" },
+    "large":     { "value": 3, "label": "大",   "label_en": "Large",     "description_en": "Could bury and destroy a car" },
+    "very-large":{ "value": 4, "label": "很大", "label_en": "Very Large","description_en": "Could destroy a railway car or large truck" },
+    "massive":   { "value": 5, "label": "极大", "label_en": "Massive",   "description_en": "Largest snow avalanche; could destroy a village" }
+  },
+  "trend": {
+    "increasing": { "label": "上升", "label_en": "Increasing", "icon": "↑" },
+    "steady":     { "label": "稳定", "label_en": "Steady",     "icon": "→" },
+    "decreasing": { "label": "下降", "label_en": "Decreasing", "icon": "↓" }
+  }
+}

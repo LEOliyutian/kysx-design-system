@@ -1,0 +1,186 @@
+{
+  "_meta": {
+    "colorSpace": "oklch",
+    "format": "{ value, dark, comment }",
+    "note": "dark 字段为暗色主题覆盖值，无则沿用 light 值"
+  },
+  "color": {
+    "background": {
+      "value": "oklch(1 0 0)",
+      "dark": "oklch(0.145 0 0)",
+      "comment": "页面背景"
+    },
+    "foreground": {
+      "value": "oklch(0.145 0 0)",
+      "dark": "oklch(0.985 0 0)",
+      "comment": "主文字色"
+    },
+    "card": {
+      "value": "oklch(1 0 0)",
+      "dark": "oklch(0.205 0 0)",
+      "comment": "卡片背景"
+    },
+    "card-foreground": {
+      "value": "oklch(0.145 0 0)",
+      "dark": "oklch(0.985 0 0)",
+      "comment": "卡片文字"
+    },
+    "popover": {
+      "value": "oklch(1 0 0)",
+      "dark": "oklch(0.205 0 0)",
+      "comment": "弹出层背景"
+    },
+    "popover-foreground": {
+      "value": "oklch(0.145 0 0)",
+      "dark": "oklch(0.985 0 0)",
+      "comment": "弹出层文字"
+    },
+    "primary": {
+      "value": "oklch(0.205 0 0)",
+      "dark": "oklch(0.922 0 0)",
+      "comment": "主品牌色——按钮、强调"
+    },
+    "primary-foreground": {
+      "value": "oklch(0.985 0 0)",
+      "dark": "oklch(0.205 0 0)",
+      "comment": "主色上的文字"
+    },
+    "secondary": {
+      "value": "oklch(0.97 0 0)",
+      "dark": "oklch(0.269 0 0)",
+      "comment": "次要操作背景"
+    },
+    "secondary-foreground": {
+      "value": "oklch(0.205 0 0)",
+      "dark": "oklch(0.985 0 0)",
+      "comment": "次要操作文字"
+    },
+    "muted": {
+      "value": "oklch(0.97 0 0)",
+      "dark": "oklch(0.269 0 0)",
+      "comment": "弱化内容背景"
+    },
+    "muted-foreground": {
+      "value": "oklch(0.556 0 0)",
+      "dark": "oklch(0.708 0 0)",
+      "comment": "弱化内容文字（辅助信息、占位符）"
+    },
+    "accent": {
+      "value": "oklch(0.97 0 0)",
+      "dark": "oklch(0.269 0 0)",
+      "comment": "交互高亮（hover 状态）"
+    },
+    "accent-foreground": {
+      "value": "oklch(0.205 0 0)",
+      "dark": "oklch(0.985 0 0)",
+      "comment": "交互高亮文字"
+    },
+    "destructive": {
+      "value": "oklch(0.577 0.245 27.325)",
+      "dark": "oklch(0.704 0.191 22.216)",
+      "comment": "危险操作——删除、错误"
+    },
+    "destructive-foreground": {
+      "value": "oklch(0.985 0 0)",
+      "dark": "oklch(0.985 0 0)",
+      "comment": "危险色上的文字"
+    },
+    "border": {
+      "value": "oklch(0.922 0 0)",
+      "dark": "oklch(1 0 0 / 10%)",
+      "comment": "通用边框"
+    },
+    "input": {
+      "value": "oklch(0.922 0 0)",
+      "dark": "oklch(1 0 0 / 15%)",
+      "comment": "输入框边框"
+    },
+    "ring": {
+      "value": "oklch(0.708 0 0)",
+      "dark": "oklch(0.556 0 0)",
+      "comment": "焦点环"
+    },
+    "success": {
+      "value": "oklch(0.596 0.163 163.225)",
+      "dark": "oklch(0.596 0.163 163.225)",
+      "comment": "成功状态"
+    },
+    "warning": {
+      "value": "oklch(0.828 0.189 84.429)",
+      "dark": "oklch(0.828 0.189 84.429)",
+      "comment": "警告状态"
+    },
+    "error": {
+      "value": "oklch(0.577 0.245 27.325)",
+      "dark": "oklch(0.704 0.191 22.216)",
+      "comment": "错误状态（与 destructive 值一致）"
+    },
+    "sidebar": {
+      "value": "oklch(0.985 0 0)",
+      "dark": "oklch(0.205 0 0)",
+      "comment": "侧边栏背景"
+    },
+    "sidebar-foreground": {
+      "value": "oklch(0.145 0 0)",
+      "dark": "oklch(0.985 0 0)",
+      "comment": "侧边栏文字"
+    },
+    "sidebar-primary": {
+      "value": "oklch(0.205 0 0)",
+      "dark": "oklch(0.488 0.243 264.376)",
+      "comment": "侧边栏主色（暗色下为蓝色）"
+    },
+    "sidebar-primary-foreground": {
+      "value": "oklch(0.985 0 0)",
+      "dark": "oklch(0.985 0 0)",
+      "comment": "侧边栏主色文字"
+    },
+    "sidebar-accent": {
+      "value": "oklch(0.97 0 0)",
+      "dark": "oklch(0.269 0 0)",
+      "comment": "侧边栏交互高亮"
+    },
+    "sidebar-accent-foreground": {
+      "value": "oklch(0.205 0 0)",
+      "dark": "oklch(0.985 0 0)",
+      "comment": "侧边栏高亮文字"
+    },
+    "sidebar-border": {
+      "value": "oklch(0.922 0 0)",
+      "dark": "oklch(1 0 0 / 10%)",
+      "comment": "侧边栏边框"
+    },
+    "sidebar-ring": {
+      "value": "oklch(0.708 0 0)",
+      "dark": "oklch(0.556 0 0)",
+      "comment": "侧边栏焦点环"
+    },
+    "chart": {
+      "1": {
+        "value": "oklch(0.646 0.222 41.116)",
+        "dark": "oklch(0.488 0.243 264.376)",
+        "comment": "图表色1"
+      },
+      "2": {
+        "value": "oklch(0.6 0.118 184.704)",
+        "dark": "oklch(0.696 0.17 162.48)",
+        "comment": "图表色2"
+      },
+      "3": {
+        "value": "oklch(0.398 0.07 227.392)",
+        "dark": "oklch(0.769 0.188 70.067)",
+        "comment": "图表色3"
+      },
+      "4": {
+        "value": "oklch(0.828 0.189 84.429)",
+        "dark": "oklch(0.627 0.265 303.9)",
+        "comment": "图表色4"
+      },
+      "5": {
+        "value": "oklch(0.769 0.188 70.067)",
+        "dark": "oklch(0.645 0.246 16.439)",
+        "comment": "图表色5"
+      }
+    }
+  }
+}

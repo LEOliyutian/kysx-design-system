@@ -1,0 +1,48 @@
+{
+  "theme_name": "自定义天青",
+  "intended_for": [
+    "forecast",
+    "guidebook",
+    "classroom",
+    "quiz"
+  ],
+  "preset_source": "custom",
+  "controls": {
+    "primaryHue": 199,
+    "primarySaturation": 68,
+    "primaryLightness": 48,
+    "secondaryHue": 162,
+    "accentHue": 45,
+    "contrastBoost": 96,
+    "atmosphere": 54
+  },
+  "color": {
+    "primary": "#2799CE",
+    "secondary": "#2FB18A",
+    "accent": "#D0AF4E",
+    "background": "#F6FAFB",
+    "card": "#FCFDFD",
+    "elevated": "#DFECF2",
+    "text": "#1F323F",
+    "text_muted": "#5C7684",
+    "border": "#D5E2E7",
+    "semantic": {
+      "success": "#27AD81",
+      "warning": "#CEA744",
+      "error": "#BB4F53",
+      "info": "#2C9BD3"
+    },
+    "eaws_locked": true
+  },
+  "style": {
+    "mood": [
+      "更友好的学习感",
+      "均衡清晰",
+      "带空气层次"
+    ],
+    "genre": "mountain operations system",
+    "whitespace": "generous macro spacing, disciplined card density",
+    "contrast_strategy": "dark-on-light dominant",
+    "recommended_use_case": "课堂与测验优先"
+  }
+}

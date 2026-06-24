@@ -1,0 +1,17 @@
+:root {
+  --token-bg: #F6FAFB;
+  --token-surface: #FCFDFD;
+  --token-surface-muted: #DFECF2;
+  --token-text: #1F323F;
+  --token-text-muted: #5C7684;
+  --token-border: #D5E2E7;
+  --token-brand: #2799CE;
+  --token-brand-hover: #1D81AF;
+  --token-brand-soft: rgba(39, 153, 206, 0.1);
+  --token-secondary: #2FB18A;
+  --token-accent: #D0AF4E;
+  --token-success: #27AD81;
+  --token-warning: #CEA744;
+  --token-error: #BB4F53;
+  --token-info: #2C9BD3;
+}

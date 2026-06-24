@@ -1,0 +1,45 @@
+{
+  "_meta": {
+    "note": "动效 token。后端通过 tw-animate-css 库扩展，前端 main.css 定义了 shimmer 和 content-fade 动画。"
+  },
+  "motion": {
+    "duration": {
+      "instant": "100ms",
+      "fast": "150ms",
+      "normal": "220ms",
+      "slow": "350ms",
+      "comment": "220ms 是项目主过渡时长，来自 nuxt 前端的 transition 定义"
+    },
+    "easing": {
+      "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "in": "cubic-bezier(0.4, 0, 1, 1)",
+      "out": "cubic-bezier(0, 0, 0.2, 1)",
+      "inOut": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "comment": "default 来自前端 content-fade 和 page-shell 动画，为 expo 缓出曲线"
+    },
+    "namedTransitions": {
+      "contentFade": {
+        "duration": "220ms",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "properties": "opacity, transform",
+        "fromState": "opacity:0; transform:translateY(4px)",
+        "comment": "Nuxt 页面切换动画 .content-fade"
+      },
+      "pageShell": {
+        "duration": "220ms",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "properties": "opacity",
+        "comment": "导航切换时内容区淡出 .app-page-shell"
+      },
+      "shimmer": {
+        "duration": "1.2s",
+        "easing": "ease-in-out",
+        "iteration": "infinite",
+        "comment": "骨架屏扫光 .loading-shimmer::after"
+      }
+    },
+    "themeInit": {
+      "comment": "html 初始 opacity:0，html[data-theme='dark/light'] 时恢复，防止主题闪烁（FOUC）"
+    }
+  }
+}

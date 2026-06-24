@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konyu · 天青 Theme Lab</title>
+  <style>
+    :root {
+      --bg: #f5f9fc;
+      --card: #fcfeff;
+      --elevated: #eaf3fa;
+      --text: #183042;
+      --text-soft: #5f7487;
+      --text-dim: #8ca1b2;
+      --border: #d9e6ef;
+      --primary: #1d78c2;
+      --primary-strong: #155d99;
+      --primary-soft: rgba(29, 120, 194, 0.1);
+      --primary-veil: rgba(29, 120, 194, 0.16);
+      --primary-border-soft: rgba(29, 120, 194, 0.24);
+      --secondary: #0f766e;
+      --secondary-soft: rgba(15, 118, 110, 0.12);
+      --secondary-veil: rgba(15, 118, 110, 0.18);
+      --secondary-border-soft: rgba(15, 118, 110, 0.24);
+      --accent: #d7a64a;
+      --accent-soft: rgba(215, 166, 74, 0.16);
+      --accent-veil: rgba(215, 166, 74, 0.22);
+      --accent-ink: #8d6419;
+      --success: #0f8b6f;
+      --success-soft: rgba(15, 139, 111, 0.14);
+      --warning: #c5892f;
+      --warning-soft: rgba(197, 137, 47, 0.14);
+      --error: #c94b4b;
+      --error-soft: rgba(201, 75, 75, 0.14);
+      --info: #2d8cd6;
+      --info-soft: rgba(45, 140, 214, 0.14);
+      --hero-a: #eff8ff;
+      --hero-b: #d9ecfb;
+      --hero-c: rgba(29, 120, 194, 0.18);
+      --shadow-low: 0 1px 2px rgba(17, 49, 76, 0.05);
+      --shadow-med: 0 10px 28px rgba(17, 49, 76, 0.1);
+      --shadow-high: 0 18px 44px rgba(17, 49, 76, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --eaws-low: #78b943;
+      --eaws-moderate: #f5d327;
+      --eaws-considerable: #f08533;
+      --eaws-high: #d64545;
+      --eaws-extreme: #5e2d79;
+      --font-heading: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+      --max-width: 1440px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.92), transparent 28%),
+        linear-gradient(180deg, var(--hero-a), var(--bg) 38%, #f8fbfd 100%);
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100%;
+    }
+
+    body {
+      line-height: 1.65;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 88% 18%, var(--hero-c), transparent 24%),
+        radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.92), transparent 34%),
+        linear-gradient(135deg, var(--hero-a), var(--hero-b));
+      box-shadow: var(--shadow-high);
+      padding: 36px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 0 42%, rgba(255, 255, 255, 0.24) 42% 49%, transparent 49% 100%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.74);
+      padding: 8px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      backdrop-filter: blur(10px);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-family: var(--font-heading);
+      color: var(--text);
+    }
+
+    .hero h1 {
+      margin-top: 18px;
+      max-width: 920px;
+      font-size: clamp(38px, 5vw, 66px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      max-width: 800px;
+      margin: 18px 0 0;
+      font-size: 16px;
+      color: var(--text-soft);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-stat,
+    .panel,
+    .preview-card,
+    .chip,
+    .swatch,
+    .option-card,
+    .json-card,
+    .control-card,
+    .legend-card,
+    .kit-card,
+    .stage-board,
+    .compare-board,
+    .diagnostic-card {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-med);
+    }
+
+    .hero-stat {
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .hero-stat .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .hero-stat .value {
+      margin-top: 10px;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .section {
+      margin-top: 30px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--text-soft);
+      max-width: 760px;
+    }
+
+    .layout-two {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel,
+    .control-card,
+    .json-card,
+    .stage-board,
+    .compare-board,
+    .diagnostic-card,
+    .legend-card,
+    .kit-card {
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .preset {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--a), var(--b));
+      padding: 14px 12px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      color: var(--ink);
+      box-shadow: var(--shadow-low);
+    }
+
+    .preset:hover,
+    .preset.active {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-med);
+      border-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .preset small {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .preset strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .control-card h3,
+    .panel h3,
+    .json-card h3,
+    .legend-card h3,
+    .kit-card h3,
+    .stage-board h3,
+    .compare-board h3,
+    .diagnostic-card h3 {
+      font-size: 22px;
+      line-height: 1.14;
+    }
+
+    .control-stack {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .control-group label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .control-group output {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    input[type="range"],
+    input[type="color"] {
+      width: 100%;
+    }
+
+    input[type="range"] {
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--hero-b), var(--primary));
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      background: var(--primary);
+      box-shadow: var(--shadow-low);
+      cursor: pointer;
+    }
+
+    .color-picker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .color-picker input {
+      flex: 0 0 56px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .toolbar,
+    .button-row,
+    .segmented {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toolbar {
+      margin-top: 16px;
+    }
+
+    .toolbar button,
+    .segmented button,
+    .ghost-btn,
+    .ui-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
+    }
+
+    .toolbar button:hover,
+    .segmented button:hover,
+    .ghost-btn:hover,
+    .ui-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-low);
+      border-color: var(--primary-border-soft);
+    }
+
+    .segmented button.active {
+      background: var(--primary-soft);
+      color: var(--primary-strong);
+      border-color: var(--primary-border-soft);
+    }
+
+    .theme-live-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .theme-live-stat {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(240, 248, 255, 0.84));
+      padding: 14px;
+    }
+
+    .theme-live-stat small {
+      display: block;
+      color: var(--text-soft);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .theme-live-stat strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .theme-live-stat code {
+      display: block;
+      margin-top: 8px;
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .theme-summary {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(236, 246, 252, 0.8));
+    }
+
+    .theme-summary strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .theme-summary p {
+      margin: 8px 0 0;
+      color: var(--text-soft);
+      font-size: 13px;
+    }
+
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .swatch {
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .swatch-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .swatch-color {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      background: var(--color);
+    }
+
+    .swatch small {
+      display: block;
+      color: var(--text-soft);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .swatch strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 16px;
+    }
+
+    .swatch code {
+      display: block;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .stage-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .stage-header p,
+    .compare-board p,
+    .diagnostic-card p,
+    .legend-card p,
+    .kit-card p,
+    .json-card p,
+    .panel p {
+      color: var(--text-soft);
+    }
+
+    .theme-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border-soft);
+      background: var(--primary-soft);
+      padding: 8px 12px;
+      color: var(--primary-strong);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .stage-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 82% 8%, var(--hero-c), transparent 24%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(240, 248, 253, 0.92));
+      padding: 16px;
+    }
+
+    .stage-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 0 72%, rgba(255, 255, 255, 0.28) 72% 80%, transparent 80% 100%);
+      pointer-events: none;
+    }
+
+    .shell-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shell-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shell-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: var(--shadow-low);
+    }
+
+    .shell-brand small,
+    .shell-metrics small {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .shell-brand strong,
+    .shell-metrics strong {
+      display: block;
+      margin-top: 4px;
+    }
+
+    .shell-metrics {
+      display: flex;
+      gap: 10px;
+    }
+
+    .shell-metric {
+      min-width: 92px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.76);
+    }
+
+    .stage-token-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stage-token {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.74);
+    }
+
+    .stage-token small {
+      display: block;
+      color: var(--text-soft);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .stage-token strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 15px;
+    }
+
+    .stage-token code {
+      display: block;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .focus-panel {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.76);
+      transition: opacity 180ms ease, transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .focus-panel.is-featured {
+      border-color: var(--primary-border-soft);
+      box-shadow: 0 14px 30px var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .focus-panel.is-muted {
+      opacity: 0.42;
+      transform: scale(0.985);
+    }
+
+    .focus-head {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(232, 245, 252, 0.62));
+    }
+
+    .focus-head small {
+      display: block;
+      color: var(--text-soft);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .focus-head h4 {
+      margin-top: 8px;
+      font-size: 22px;
+      line-height: 1.12;
+    }
+
+    .focus-body {
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(244, 250, 253, 0.88));
+    }
+
+    .metric-band,
+    .mini-card,
+    .quiz-option,
+    .route-row,
+    .course-step,
+    .forecast-band,
+    .sample-input,
+    .alert-row,
+    .stat-tile {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 14px;
+    }
+
+    .metric-band {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .metric-band div {
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(239, 248, 255, 0.7));
+    }
+
+    .metric-band span {
+      display: block;
+      color: var(--text-soft);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+
+    .metric-band strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .stack {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .route-row,
+    .course-step,
+    .quiz-option,
+    .forecast-band {
+      padding: 14px;
+    }
+
+    .route-row .top,
+    .course-step .top,
+    .forecast-band .top,
+    .legend-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chip-row,
+    .legend-strip,
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip,
+    .status-pill {
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-soft);
+      box-shadow: none;
+    }
+
+    .chip.primary,
+    .status-pill.primary {
+      background: var(--primary-soft);
+      color: var(--primary-strong);
+      border-color: var(--primary-border-soft);
+    }
+
+    .chip.secondary,
+    .status-pill.secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: var(--secondary-border-soft);
+    }
+
+    .chip.accent,
+    .status-pill.accent {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border-color: var(--accent-veil);
+    }
+
+    .status-pill.success {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: rgba(15, 139, 111, 0.22);
+    }
+
+    .status-pill.warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: rgba(197, 137, 47, 0.22);
+    }
+
+    .status-pill.error {
+      background: var(--error-soft);
+      color: var(--error);
+      border-color: rgba(201, 75, 75, 0.24);
+    }
+
+    .status-pill.info {
+      background: var(--info-soft);
+      color: var(--info);
+      border-color: rgba(45, 140, 214, 0.24);
+    }
+
+    .quiz-option.active {
+      border-color: var(--primary-border-soft);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), var(--primary-soft));
+    }
+
+    .quiz-option.correct {
+      border-color: rgba(15, 139, 111, 0.24);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), var(--success-soft));
+    }
+
+    .quiz-option.warning {
+      border-color: rgba(197, 137, 47, 0.24);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), var(--warning-soft));
+    }
+
+    .forecast-scale {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .forecast-level,
+    .danger-chip {
+      border-radius: 12px;
+      color: white;
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 800;
+      box-shadow: var(--shadow-low);
+      font-size: 12px;
+    }
+
+    .mini-chart {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chart-line {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr) 48px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .chart-line span {
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .chart-line em {
+      font-style: normal;
+      font-size: 12px;
+      color: var(--text-soft);
+      text-align: right;
+    }
+
+    .chart-bar {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(220, 232, 241, 0.84);
+      overflow: hidden;
+    }
+
+    .chart-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--value);
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--tone-a), var(--tone-b));
+    }
+
+    .compare-board {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(239, 246, 250, 0.9));
+    }
+
+    .compare-frame {
+      margin-top: 16px;
+      border-radius: 18px;
+      border: 1px solid #d9e6ef;
+      overflow: hidden;
+      background: #f5f9fc;
+      box-shadow: var(--shadow-low);
+    }
+
+    .compare-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #d9e6ef;
+      background: linear-gradient(135deg, #eff8ff, #d9ecfb);
+      color: #183042;
+    }
+
+    .compare-body {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+      background: #f5f9fc;
+    }
+
+    .compare-row {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #d9e6ef;
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .compare-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .compare-chip {
+      border-radius: 999px;
+      padding: 7px 10px;
+      border: 1px solid rgba(29, 120, 194, 0.18);
+      background: rgba(29, 120, 194, 0.1);
+      color: #155d99;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .diagnostic-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .diagnostic-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(237, 247, 252, 0.86));
+    }
+
+    .diagnostic-card ul {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: var(--text-soft);
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .legend-row {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .legend-pill,
+    .legend-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .legend-pill strong,
+    .legend-chip strong {
+      font-size: 14px;
+    }
+
+    .legend-pill span,
+    .legend-chip span,
+    .module-row span,
+    .sample-input span {
+      color: var(--text-soft);
+      font-size: 12px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+      background: var(--tone);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+
+    .legend-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .route-scale,
+    .map-grid,
+    .quiz-state-grid,
+    .kit-grid,
+    .preview-grid,
+    .option-grid,
+    .token-grid,
+    .course-legend-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .route-scale {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 14px;
+    }
+
+    .grade-pill {
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(241, 248, 252, 0.88));
+    }
+
+    .grade-pill code {
+      display: block;
+      margin-top: 8px;
+      font-size: 18px;
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
+
+    .module-row,
+    .sample-input,
+    .alert-row,
+    .stat-tile {
+      padding: 12px 14px;
+    }
+
+    .module-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .module-progress {
+      margin-top: 10px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(221, 233, 241, 0.9);
+      overflow: hidden;
+    }
+
+    .module-progress::after {
+      content: "";
+      display: block;
+      width: var(--progress);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--tone-a), var(--tone-b));
+    }
+
+    .quiz-state-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 14px;
+    }
+
+    .map-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 14px;
+    }
+
+    .map-cell {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(244, 250, 253, 0.88));
+    }
+
+    .map-swatch {
+      width: 100%;
+      height: 56px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: var(--tone);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .preview-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .preview-card {
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .preview-header {
+      padding: 18px 18px 14px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.24));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-header small {
+      display: block;
+      color: var(--text-soft);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .preview-header h4 {
+      margin-top: 10px;
+      font-size: 24px;
+      line-height: 1.12;
+    }
+
+    .preview-body {
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(246, 251, 255, 0.96));
+    }
+
+    .kit-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ui-btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: white;
+      border-color: transparent;
+    }
+
+    .ui-btn.secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: var(--secondary-border-soft);
+    }
+
+    .ui-btn.accent {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border-color: var(--accent-veil);
+    }
+
+    .ghost-btn {
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .sample-input {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sample-input strong {
+      font-size: 14px;
+    }
+
+    .sample-tag {
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: var(--primary-soft);
+      color: var(--primary-strong);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .alert-row {
+      display: grid;
+      gap: 6px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 249, 252, 0.86));
+    }
+
+    .alert-row.primary {
+      border-color: var(--primary-border-soft);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), var(--primary-soft));
+    }
+
+    .alert-row.warning {
+      border-color: rgba(197, 137, 47, 0.24);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), var(--warning-soft));
+    }
+
+    .alert-row.success {
+      border-color: rgba(15, 139, 111, 0.24);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), var(--success-soft));
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat-tile small {
+      display: block;
+      color: var(--text-soft);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .stat-tile strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 20px;
+    }
+
+    .option-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .option-card {
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .option-cover {
+      height: 120px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      background: linear-gradient(135deg, var(--cover-a), var(--cover-b));
+    }
+
+    .option-card .body {
+      padding: 16px;
+    }
+
+    .option-card h4 {
+      font-size: 18px;
+      line-height: 1.16;
+    }
+
+    .option-card p {
+      margin: 8px 0 0;
+      color: var(--text-soft);
+      font-size: 13px;
+    }
+
+    .json-card pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+    }
+
+    @media (max-width: 1280px) {
+      .legend-grid,
+      .kit-grid,
+      .option-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .stage-layout,
+      .layout-two,
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-token-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 980px) {
+      .preset-grid,
+      .hero-meta,
+      .token-grid,
+      .legend-grid,
+      .kit-grid,
+      .focus-grid,
+      .preview-grid,
+      .quiz-state-grid,
+      .map-grid,
+      .option-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .theme-live-stats,
+      .route-scale,
+      .stat-row,
+      .metric-band,
+      .forecast-scale {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding-inline: 14px;
+      }
+
+      .hero {
+        padding: 22px;
+      }
+
+      .stage-header,
+      .shell-topbar {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .shell-metrics {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="eyebrow">Design DNA · Tianqing Theme Lab</div>
+      <h1>“天青”不是一个点色，而是一整套适合你项目的山地操作系统配色。</h1>
+      <p>
+        这份主题实验室专门结合 Konyu 的项目语境来做：预报、路书、山地教室、知识测验都在同一套 Tianqing 语义下展示。你可以切换多个方案，也可以手动调主色、次色、暖强调和对比，直接观察整套 UI 如何变化。
+      </p>
+
+      <div class="hero-meta">
+        <div class="hero-stat">
+          <div class="label">主色定位</div>
+          <div class="value">天青</div>
+        </div>
+        <div class="hero-stat">
+          <div class="label">使用策略</div>
+          <div class="value">冷静主骨</div>
+        </div>
+        <div class="hero-stat">
+          <div class="label">保留规则</div>
+          <div class="value">EAWS 固定</div>
+        </div>
+        <div class="hero-stat">
+          <div class="label">输出形式</div>
+          <div class="value">实时实验台</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>多套天青方案</h2>
+          <p>这些方案都以“天青”为主色核心，但分别强调冰川感、矿物感、学习感、夜明度和蓝绿地形感。先选方向，再细调。</p>
+        </div>
+      </div>
+      <div class="preset-grid" id="preset-grid"></div>
+    </section>
+
+    <section class="section layout-two">
+      <div class="control-card">
+        <h3>手动控制主题</h3>
+        <p style="margin: 10px 0 0; color: var(--text-soft);">
+          左边负责调色，右边的舞台和下面的图例会立即跟着变。你现在不只是调 token，而是在看整套真实界面如何一起工作。
+        </p>
+
+        <div class="control-stack">
+          <div class="control-group">
+            <label for="primaryHue">主色偏向 <output id="primaryHueValue">204°</output></label>
+            <input id="primaryHue" type="range" min="188" max="214" value="204" />
+          </div>
+
+          <div class="control-group">
+            <label for="primarySaturation">主色饱和 <output id="primarySaturationValue">72%</output></label>
+            <input id="primarySaturation" type="range" min="45" max="88" value="72" />
+          </div>
+
+          <div class="control-group">
+            <label for="primaryLightness">主色明度 <output id="primaryLightnessValue">44%</output></label>
+            <input id="primaryLightness" type="range" min="34" max="58" value="44" />
+          </div>
+
+          <div class="control-group">
+            <label for="secondaryHue">次色偏向 <output id="secondaryHueValue">176°</output></label>
+            <input id="secondaryHue" type="range" min="162" max="190" value="176" />
+          </div>
+
+          <div class="control-group">
+            <label for="accentHue">暖强调偏向 <output id="accentHueValue">42°</output></label>
+            <input id="accentHue" type="range" min="32" max="56" value="42" />
+          </div>
+
+          <div class="control-group">
+            <label for="contrastBoost">对比强度 <output id="contrastBoostValue">100%</output></label>
+            <input id="contrastBoost" type="range" min="88" max="118" value="100" />
+          </div>
+
+          <div class="control-group">
+            <label for="atmosphere">氛围浓度 <output id="atmosphereValue">42%</output></label>
+            <input id="atmosphere" type="range" min="18" max="68" value="42" />
+          </div>
+        </div>
+
+        <div class="color-picker">
+          <input id="primaryPicker" type="color" value="#1d78c2" />
+          <div>
+            <strong style="display:block; font-size:14px;">直接指定天青主色</strong>
+            <span style="display:block; margin-top:4px; color:var(--text-soft); font-size:12px;">如果你已经有一个非常具体的天青 Hex，就从这里开始。</span>
+          </div>
+        </div>
+
+        <div class="theme-live-stats">
+          <div class="theme-live-stat">
+            <small>当前主色</small>
+            <strong id="livePrimaryHex">#1D78C2</strong>
+            <code id="livePrimaryMeta">天青主骨</code>
+          </div>
+          <div class="theme-live-stat">
+            <small>当前暖强调</small>
+            <strong id="liveAccentHex">#D7A64A</strong>
+            <code id="liveAccentMeta">学习提示 / CTA</code>
+          </div>
+          <div class="theme-live-stat">
+            <small>对比策略</small>
+            <strong id="liveContrastLabel">均衡清晰</strong>
+            <code id="liveAtmosphereLabel">带雾感的高山空气</code>
+          </div>
+          <div class="theme-live-stat">
+            <small>当前定位</small>
+            <strong id="activeThemeName">冰川天青</strong>
+            <code id="activeThemeNote">最平衡，适合当前项目主方案</code>
+          </div>
+        </div>
+
+        <div class="theme-summary">
+          <strong id="themeSignature">冷静可信的山地操作主题</strong>
+          <p id="themeNarrative">这套主题强调导航秩序、图层分级和专业感，适合作为预报、路书和学习系统的一体化主骨。</p>
+        </div>
+
+        <div class="toolbar">
+          <button id="resetTheme">重置为默认天青</button>
+          <button id="copyTokens">复制主题 JSON</button>
+          <button id="copyCss">复制 CSS Variables</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>核心 Token 展示</h3>
+        <p style="margin: 10px 0 0; color: var(--text-soft);">
+          这是适合你项目的一组语义层：主次强调色、surface、text、semantic 状态和必须保留的 EAWS 颜色都完整展开。
+        </p>
+
+        <div class="token-grid" id="token-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>实时主题舞台</h2>
+          <p>这里是增强版的实时预览区。你每动一次滑杆，下面的路书、教室、测验和预报信息都同步变化；还可以用按钮聚焦某一个场景。</p>
+        </div>
+      </div>
+
+      <div class="stage-layout">
+        <article class="stage-board">
+          <div class="stage-header">
+            <div>
+              <div class="theme-badge">Live Applied Theme</div>
+              <h3 style="margin-top: 12px;">项目主舞台 · <span id="liveFocusLabel">全局联动</span></h3>
+              <p style="margin: 10px 0 0;">你现在看到的不是色板截图，而是项目级的信息结构、状态反馈和内容密度在同一主题中的联动效果。</p>
+            </div>
+            <div class="segmented" id="scene-switcher">
+              <button type="button" class="active" data-scene="all">全局</button>
+              <button type="button" data-scene="forecast">预报</button>
+              <button type="button" data-scene="route">路书</button>
+              <button type="button" data-scene="classroom">教室</button>
+              <button type="button" data-scene="quiz">测验</button>
+            </div>
+          </div>
+
+          <div class="stage-shell">
+            <div class="shell-topbar">
+              <div class="shell-brand">
+                <div class="shell-mark"></div>
+                <div>
+                  <small>Konyu</small>
+                  <strong id="stageThemeTitle">冰川天青</strong>
+                </div>
+              </div>
+              <div class="shell-metrics">
+                <div class="shell-metric">
+                  <small>Primary</small>
+                  <strong id="stagePrimaryValue">#1D78C2</strong>
+                </div>
+                <div class="shell-metric">
+                  <small>Secondary</small>
+                  <strong id="stageSecondaryValue">#0F766E</strong>
+                </div>
+                <div class="shell-metric">
+                  <small>Accent</small>
+                  <strong id="stageAccentValue">#D7A64A</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-token-row">
+              <div class="stage-token">
+                <small>主题性格</small>
+                <strong id="stageMoodValue">冷静可信</strong>
+                <code id="stageMoodMeta">适合操作面板与地图叠层</code>
+              </div>
+              <div class="stage-token">
+                <small>对比强度</small>
+                <strong id="stageContrastValue">均衡清晰</strong>
+                <code id="stageContrastMeta">文字优先级清楚</code>
+              </div>
+              <div class="stage-token">
+                <small>环境氛围</small>
+                <strong id="stageAtmosphereValue">薄雾天青</strong>
+                <code id="stageAtmosphereMeta">适合冷静背景场</code>
+              </div>
+              <div class="stage-token">
+                <small>系统建议</small>
+                <strong id="stageUseCaseValue">主站默认主题</strong>
+                <code id="stageUseCaseMeta">推荐从这个版本落地</code>
+              </div>
+            </div>
+
+            <div class="focus-grid" id="focus-grid">
+              <article class="focus-panel" data-scene="forecast">
+                <div class="focus-head">
+                  <small>Forecast Surface</small>
+                  <h4>雪崩预报视图</h4>
+                </div>
+                <div class="focus-body">
+                  <div class="metric-band">
+                    <div><span>今日等级</span><strong>3 级</strong></div>
+                    <div><span>风向</span><strong>NW 18m/s</strong></div>
+                    <div><span>零度线</span><strong>3180 m</strong></div>
+                  </div>
+                  <div class="forecast-scale">
+                    <div class="forecast-level" style="background: var(--eaws-low);">1</div>
+                    <div class="forecast-level" style="background: var(--eaws-moderate); color:#473d00;">2</div>
+                    <div class="forecast-level" style="background: var(--eaws-considerable);">3</div>
+                    <div class="forecast-level" style="background: var(--eaws-high);">4</div>
+                    <div class="forecast-level" style="background: var(--eaws-extreme);">5</div>
+                  </div>
+                  <div class="stack">
+                    <div class="forecast-band">
+                      <div class="top">
+                        <strong>今日主问题 · 风板</strong>
+                        <span class="chip primary">Treeline</span>
+                      </div>
+                      <div class="status-strip">
+                        <span class="status-pill warning">风速升高</span>
+                        <span class="status-pill info">新雪 18cm</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mini-chart">
+                    <div class="chart-line">
+                      <span>新雪</span>
+                      <div class="chart-bar" style="--value:72%; --tone-a:var(--primary); --tone-b:var(--secondary);"></div>
+                      <em>18cm</em>
+                    </div>
+                    <div class="chart-line">
+                      <span>风载</span>
+                      <div class="chart-bar" style="--value:64%; --tone-a:var(--accent); --tone-b:var(--primary);"></div>
+                      <em>中高</em>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="focus-panel" data-scene="route">
+                <div class="focus-head">
+                  <small>Route Guide</small>
+                  <h4>路书中枢视图</h4>
+                </div>
+                <div class="focus-body">
+                  <div class="stack">
+                    <div class="route-row">
+                      <div class="top">
+                        <strong>北壁冰沟</strong>
+                        <span class="chip primary">WI4</span>
+                      </div>
+                      <div class="chip-row">
+                        <span class="chip secondary">阿式接近</span>
+                        <span class="chip accent">4P</span>
+                        <span class="chip">风窗要求高</span>
+                      </div>
+                    </div>
+                    <div class="route-row">
+                      <div class="top">
+                        <strong>西南脊常规线</strong>
+                        <span class="chip primary">AD+</span>
+                      </div>
+                      <div class="chip-row">
+                        <span class="chip secondary">团队简报优先</span>
+                        <span class="chip accent">撤退点清晰</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mini-chart">
+                    <div class="chart-line">
+                      <span>路线清晰度</span>
+                      <div class="chart-bar" style="--value:86%; --tone-a:var(--secondary); --tone-b:var(--primary);"></div>
+                      <em>高</em>
+                    </div>
+                    <div class="chart-line">
+                      <span>撤退冗余</span>
+                      <div class="chart-bar" style="--value:58%; --tone-a:var(--accent); --tone-b:var(--secondary);"></div>
+                      <em>中</em>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="focus-panel" data-scene="classroom">
+                <div class="focus-head">
+                  <small>Mountain Classroom</small>
+                  <h4>山地教室视图</h4>
+                </div>
+                <div class="focus-body">
+                  <div class="stack">
+                    <div class="course-step">
+                      <div class="top">
+                        <strong>雪崩安全 · 核心必修</strong>
+                        <span class="chip primary">45 分钟</span>
+                      </div>
+                      <p style="margin:10px 0 0; color:var(--text-soft); font-size:13px;">天青适合学习系统主骨，因为它冷静可信，不会像纯深蓝那样压得太沉。</p>
+                    </div>
+                    <div class="course-step">
+                      <div class="top">
+                        <strong>气象观测 · 观测基础</strong>
+                        <span class="chip secondary">Field</span>
+                      </div>
+                      <div class="chip-row">
+                        <span class="chip">风</span>
+                        <span class="chip">温度</span>
+                        <span class="chip">降雪</span>
+                        <span class="chip accent">趋势</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mini-chart">
+                    <div class="chart-line">
+                      <span>完成率</span>
+                      <div class="chart-bar" style="--value:74%; --tone-a:var(--primary); --tone-b:var(--accent);"></div>
+                      <em>74%</em>
+                    </div>
+                    <div class="chart-line">
+                      <span>复习热度</span>
+                      <div class="chart-bar" style="--value:61%; --tone-a:var(--secondary); --tone-b:var(--accent);"></div>
+                      <em>稳定</em>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="focus-panel" data-scene="quiz">
+                <div class="focus-head">
+                  <small>Knowledge Quiz</small>
+                  <h4>测验与反馈视图</h4>
+                </div>
+                <div class="focus-body">
+                  <div class="stack">
+                    <div class="quiz-option active">
+                      <strong style="display:block;">哪一个信号更应优先触发撤退？</strong>
+                      <p style="margin:8px 0 0; color:var(--text-soft); font-size:13px;">主色负责选择态，成功与错误语义色负责结果态，层级不会互相打架。</p>
+                    </div>
+                    <div class="quiz-option correct">
+                      <strong style="display:block;">正确反馈</strong>
+                      <p style="margin:8px 0 0; color:var(--text-soft); font-size:13px;">天青做系统秩序，绿色只做“答对/系统正常”。</p>
+                    </div>
+                    <div class="quiz-option warning">
+                      <strong style="display:block;">复盘提醒</strong>
+                      <p style="margin:8px 0 0; color:var(--text-soft); font-size:13px;">暖强调更适合“继续看解析 / 再做一遍”这种鼓励型动作。</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </article>
+
+        <div>
+          <article class="compare-board">
+            <h3>对比参考</h3>
+            <p style="margin: 10px 0 0;">右侧这张是固定的默认“冰川天青”参考板。你调色时，可以立刻判断当前版本是更冷、更亮，还是更偏学习或路线导向。</p>
+
+            <div class="compare-frame">
+              <div class="compare-top">
+                <div>
+                  <small style="display:block; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75;">Baseline</small>
+                  <strong>冰川天青</strong>
+                </div>
+                <span class="compare-chip">默认参考</span>
+              </div>
+              <div class="compare-body">
+                <div class="compare-row">
+                  <strong>预报主板</strong>
+                  <div class="compare-chip-row">
+                    <span class="compare-chip">主色 #1D78C2</span>
+                    <span class="compare-chip">EAWS 固定</span>
+                  </div>
+                </div>
+                <div class="compare-row">
+                  <strong>路书标签</strong>
+                  <div class="compare-chip-row">
+                    <span class="compare-chip" style="background: rgba(15,118,110,.12); color:#0f766e; border-color:rgba(15,118,110,.2);">地形语义</span>
+                    <span class="compare-chip" style="background: rgba(215,166,74,.16); color:#8d6419; border-color:rgba(215,166,74,.22);">暖强调</span>
+                  </div>
+                </div>
+                <div class="compare-row">
+                  <strong>课堂/测验</strong>
+                  <div class="compare-chip-row">
+                    <span class="compare-chip">主骨冷静</span>
+                    <span class="compare-chip">反馈分离</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="diagnostic-grid">
+            <article class="diagnostic-card">
+              <h3>当前判断</h3>
+              <p id="diagnosticLead" style="margin: 10px 0 0;">这套颜色目前更适合作为全站默认主题。</p>
+              <ul id="diagnosticList">
+                <li>主色结构稳定，适合导航和关键按钮。</li>
+                <li>暖强调不会抢走危险色的注意力。</li>
+                <li>适合预报、路书、课堂和测验共用。</li>
+              </ul>
+            </article>
+
+            <article class="diagnostic-card">
+              <h3>落地提醒</h3>
+              <p style="margin: 10px 0 0;">这页是设计展示和对齐工具，不是直接生产 token 的替代品。正式接入时依然要把结果映射回语义 token，并保持 EAWS 域颜色独立。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>图例系统与业务示例</h2>
+          <p>这里专门补齐“各种图例示例”。你可以直接看见系统态、危险等级、路线难度、课程状态、测验反馈和地图语义在这套 Tianqing 体系里如何共存。</p>
+        </div>
+      </div>
+
+      <div class="legend-grid">
+        <article class="legend-card">
+          <h3>系统状态图例</h3>
+          <p style="margin: 10px 0 0;">主色不抢语义色工作，成功/警告/错误/信息都保持独立。</p>
+          <div class="legend-row">
+            <div class="legend-pill">
+              <div class="legend-inline"><span class="legend-swatch" style="--tone: var(--success);"></span><strong>Success</strong></div>
+              <span>同步成功 / 测验通过</span>
+            </div>
+            <div class="legend-pill">
+              <div class="legend-inline"><span class="legend-swatch" style="--tone: var(--warning);"></span><strong>Warning</strong></div>
+              <span>数据待确认 / 继续复盘</span>
+            </div>
+            <div class="legend-pill">
+              <div class="legend-inline"><span class="legend-swatch" style="--tone: var(--error);"></span><strong>Error</strong></div>
+              <span>连接失败 / 表单错误</span>
+            </div>
+            <div class="legend-pill">
+              <div class="legend-inline"><span class="legend-swatch" style="--tone: var(--info);"></span><strong>Info</strong></div>
+              <span>知识提示 / 系统通知</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="legend-card">
+          <h3>EAWS 危险等级</h3>
+          <p style="margin: 10px 0 0;">这组颜色是领域保留色，不跟随主题变化，只在危险等级表达中出现。</p>
+          <div class="legend-row">
+            <div class="danger-chip" style="background: var(--eaws-low);">1 低</div>
+            <div class="danger-chip" style="background: var(--eaws-moderate); color:#473d00;">2 中</div>
+            <div class="danger-chip" style="background: var(--eaws-considerable);">3 较高</div>
+            <div class="danger-chip" style="background: var(--eaws-high);">4 高</div>
+            <div class="danger-chip" style="background: var(--eaws-extreme);">5 极高</div>
+          </div>
+        </article>
+
+        <article class="legend-card">
+          <h3>路线难度与标签</h3>
+          <p style="margin: 10px 0 0;">主色做等级骨架，次色做地形/方式，暖色做提醒或亮点。</p>
+          <div class="route-scale">
+            <div class="grade-pill">
+              <small>冰攀 / 冻瀑</small>
+              <code>WI3 - WI5</code>
+            </div>
+            <div class="grade-pill">
+              <small>阿式路线</small>
+              <code>AD - D+</code>
+            </div>
+          </div>
+          <div class="legend-strip">
+            <span class="chip primary">主难度</span>
+            <span class="chip secondary">地形语义</span>
+            <span class="chip accent">撤退提醒</span>
+            <span class="chip">信息标签</span>
+          </div>
+        </article>
+
+        <article class="legend-card">
+          <h3>课程模块状态</h3>
+          <p style="margin: 10px 0 0;">教室重构时，课程不只看卡片，更要看进度、场景标签和学习优先级。</p>
+          <div class="course-legend-grid">
+            <div class="module-row">
+              <div>
+                <strong>核心必修</strong>
+                <span>雪崩安全 / 团队基线</span>
+              </div>
+              <span class="status-pill primary">进行中</span>
+            </div>
+            <div class="module-progress" style="--progress: 74%; --tone-a: var(--primary); --tone-b: var(--secondary);"></div>
+            <div class="module-row">
+              <div>
+                <strong>Field Practice</strong>
+                <span>观测 / 记录 / 简报</span>
+              </div>
+              <span class="status-pill secondary">现场应用</span>
+            </div>
+            <div class="module-progress" style="--progress: 56%; --tone-a: var(--secondary); --tone-b: var(--accent);"></div>
+          </div>
+        </article>
+
+        <article class="legend-card">
+          <h3>测验反馈状态</h3>
+          <p style="margin: 10px 0 0;">答题状态、正确反馈、复盘提醒必须分开，不要让主色承担全部语义。</p>
+          <div class="quiz-state-grid">
+            <div class="quiz-option active">
+              <strong style="display:block;">已选择</strong>
+              <p style="margin:8px 0 0; color:var(--text-soft); font-size:13px;">主色只表达“当前选中”。</p>
+            </div>
+            <div class="quiz-option correct">
+              <strong style="display:block;">回答正确</strong>
+              <p style="margin:8px 0 0; color:var(--text-soft); font-size:13px;">绿色表达“完成且正确”。</p>
+            </div>
+            <div class="quiz-option warning">
+              <strong style="display:block;">需要复盘</strong>
+              <p style="margin:8px 0 0; color:var(--text-soft); font-size:13px;">暖色表达“继续思考”。</p>
+            </div>
+            <div class="quiz-option">
+              <strong style="display:block;">未作答</strong>
+              <p style="margin:8px 0 0; color:var(--text-soft); font-size:13px;">中性背景给未激活状态留空间。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="legend-card">
+          <h3>地图与地形图例</h3>
+          <p style="margin: 10px 0 0;">地图页不只是颜色漂亮，而是要让不同层次的空间信息一眼分开。</p>
+          <div class="map-grid">
+            <div class="map-cell">
+              <div class="map-swatch" style="--tone: linear-gradient(135deg, var(--primary-soft), rgba(255,255,255,0.92));"></div>
+              <strong>路线叠层</strong>
+              <div class="chip-row">
+                <span class="chip primary">主线</span>
+                <span class="chip accent">注意点</span>
+              </div>
+            </div>
+            <div class="map-cell">
+              <div class="map-swatch" style="--tone: linear-gradient(135deg, var(--secondary-soft), rgba(255,255,255,0.92));"></div>
+              <strong>地形标签</strong>
+              <div class="chip-row">
+                <span class="chip secondary">山谷</span>
+                <span class="chip secondary">脊线</span>
+              </div>
+            </div>
+            <div class="map-cell">
+              <div class="map-swatch" style="--tone: linear-gradient(135deg, rgba(255,255,255,0.96), var(--warning-soft));"></div>
+              <strong>观察提醒</strong>
+              <div class="chip-row">
+                <span class="status-pill warning">风窗变窄</span>
+              </div>
+            </div>
+            <div class="map-cell">
+              <div class="map-swatch" style="--tone: linear-gradient(135deg, rgba(255,255,255,0.96), var(--info-soft));"></div>
+              <strong>观测点</strong>
+              <div class="chip-row">
+                <span class="status-pill info">站点 A-07</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>项目 UI 预览</h2>
+          <p>不是抽象组件，而是直接对应你项目里的 4 个关键场景：预报、路书、课堂、测验。这里更接近“单卡视角”的精细观察。</p>
+        </div>
+      </div>
+
+      <div class="preview-grid">
+        <article class="preview-card">
+          <div class="preview-header">
+            <small>Forecast Surface</small>
+            <h4>高山预报摘要</h4>
+          </div>
+          <div class="preview-body">
+            <div class="alert-row primary">
+              <strong>主信息层</strong>
+              <span>主色负责入口、标题和视线引导。</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat-tile">
+                <small>雪温</small>
+                <strong>-8.5°C</strong>
+              </div>
+              <div class="stat-tile">
+                <small>积雪</small>
+                <strong>145 cm</strong>
+              </div>
+              <div class="stat-tile">
+                <small>风速</small>
+                <strong>18 m/s</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="preview-card">
+          <div class="preview-header">
+            <small>Route Guide</small>
+            <h4>路书卡片系统</h4>
+          </div>
+          <div class="preview-body">
+            <div class="route-row">
+              <div class="top">
+                <strong>东侧混合脊线</strong>
+                <span class="chip primary">D</span>
+              </div>
+              <div class="chip-row">
+                <span class="chip secondary">混合地形</span>
+                <span class="chip accent">保护点稀疏</span>
+                <span class="chip">风暴后观察</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="preview-card">
+          <div class="preview-header">
+            <small>Mountain Classroom</small>
+            <h4>课程列表重构</h4>
+          </div>
+          <div class="preview-body">
+            <div class="module-row">
+              <div>
+                <strong>雪层结构理解</strong>
+                <span>案例 + 图解 + 复盘</span>
+              </div>
+              <span class="status-pill secondary">建议先学</span>
+            </div>
+            <div class="module-progress" style="--progress: 82%; --tone-a: var(--primary); --tone-b: var(--accent);"></div>
+            <div class="chip-row">
+              <span class="chip primary">图文课</span>
+              <span class="chip accent">10 题小测</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="preview-card">
+          <div class="preview-header">
+            <small>Knowledge Quiz</small>
+            <h4>反馈与复盘面板</h4>
+          </div>
+          <div class="preview-body">
+            <div class="quiz-option active">
+              <strong style="display:block;">你的选择</strong>
+              <p style="margin:8px 0 0; color:var(--text-soft); font-size:13px;">选中态用天青，高亮明确但不过度情绪化。</p>
+            </div>
+            <div class="quiz-option warning" style="margin-top:12px;">
+              <strong style="display:block;">解析提醒</strong>
+              <p style="margin:8px 0 0; color:var(--text-soft); font-size:13px;">暖强调更适合作为“回看解析”的下一步动作。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>UI Kit 示例</h2>
+          <p>这是为了让你快速判断这套颜色放到真实控件里是否顺手，包括按钮、输入、提醒和数据卡片。</p>
+        </div>
+      </div>
+
+      <div class="kit-grid">
+        <article class="kit-card">
+          <h3>按钮与操作</h3>
+          <p style="margin: 10px 0 0;">主操作、次操作、暖强调和中性按钮要一眼分工明确。</p>
+          <div class="button-row" style="margin-top: 16px;">
+            <button class="ui-btn primary" type="button">保存路线</button>
+            <button class="ui-btn secondary" type="button">查看地形</button>
+            <button class="ui-btn accent" type="button">继续学习</button>
+            <button class="ghost-btn" type="button">稍后再说</button>
+          </div>
+        </article>
+
+        <article class="kit-card">
+          <h3>输入与筛选</h3>
+          <p style="margin: 10px 0 0;">适合路书筛选、课程检索、预报查询这种高频操作。</p>
+          <div class="stack">
+            <div class="sample-input">
+              <div>
+                <strong>搜索路线 / 课程</strong>
+                <span>用主色做聚焦，不要让边框太吵。</span>
+              </div>
+              <span class="sample-tag">Focused</span>
+            </div>
+            <div class="sample-input">
+              <div>
+                <strong>条件筛选</strong>
+                <span>难度、坡向、模块类型、时长</span>
+              </div>
+              <span class="sample-tag" style="background: var(--secondary-soft); color: var(--secondary);">Filter</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="kit-card">
+          <h3>提醒与状态卡</h3>
+          <p style="margin: 10px 0 0;">主色只做导航，真正的状态反馈仍然交给语义色。</p>
+          <div class="stack">
+            <div class="alert-row warning">
+              <strong>继续复盘</strong>
+              <span>今日风板案例建议再看一遍解析。</span>
+            </div>
+            <div class="alert-row success">
+              <strong>课程已完成</strong>
+              <span>已同步到学习档案，可进入下一章节。</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>方案选择建议</h2>
+          <p>这几套不是随机调色，而是基于你项目不同侧重点给出的实际方向。</p>
+        </div>
+      </div>
+
+      <div class="option-grid" id="option-grid"></div>
+    </section>
+
+    <section class="section layout-two">
+      <div class="json-card">
+        <h3>实时主题 JSON</h3>
+        <p style="margin: 10px 0 16px;">这不是抽象说明，而是你可以直接拿去转 token 的主题快照。</p>
+        <pre id="theme-json"></pre>
+      </div>
+      <div class="json-card">
+        <h3>实时 CSS Variables</h3>
+        <p style="margin: 10px 0 16px;">如果你要先快速接到 Web 里，这一段最实用。</p>
+        <pre id="theme-css"></pre>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const presets = [
+      {
+        id: "glacier",
+        name: "冰川天青",
+        note: "最平衡，适合作为当前项目默认主方案",
+        primaryHue: 204,
+        primarySaturation: 72,
+        primaryLightness: 44,
+        secondaryHue: 176,
+        accentHue: 42,
+        contrastBoost: 100,
+        atmosphere: 42
+      },
+      {
+        id: "mineral",
+        name: "矿脉天青",
+        note: "更技术、更沉稳，适合预报与地图",
+        primaryHue: 207,
+        primarySaturation: 66,
+        primaryLightness: 40,
+        secondaryHue: 184,
+        accentHue: 40,
+        contrastBoost: 110,
+        atmosphere: 34
+      },
+      {
+        id: "classroom",
+        name: "晨雾天青",
+        note: "更柔和，适合课堂和学习系统",
+        primaryHue: 199,
+        primarySaturation: 68,
+        primaryLightness: 48,
+        secondaryHue: 172,
+        accentHue: 45,
+        contrastBoost: 96,
+        atmosphere: 54
+      },
+      {
+        id: "night",
+        name: "夜航天青",
+        note: "更深更亮，适合专业操作感",
+        primaryHue: 210,
+        primarySaturation: 78,
+        primaryLightness: 38,
+        secondaryHue: 180,
+        accentHue: 39,
+        contrastBoost: 116,
+        atmosphere: 28
+      },
+      {
+        id: "fjord",
+        name: "峡湾天青",
+        note: "偏蓝绿，适合地形与路线语义",
+        primaryHue: 196,
+        primarySaturation: 70,
+        primaryLightness: 43,
+        secondaryHue: 170,
+        accentHue: 47,
+        contrastBoost: 102,
+        atmosphere: 46
+      }
+    ];
+
+    const optionCards = [
+      {
+        title: "作为正式主主题",
+        body: "选“冰川天青”。它最适合做你现在整套产品的默认主题，平衡可信、冷静、可读和品牌感。",
+        coverA: "#eff8ff",
+        coverB: "#cfe8fb"
+      },
+      {
+        title: "偏专业作业系统",
+        body: "选“矿脉天青”或“夜航天青”。前者稳，后者更硬核，特别适合地图、预报、记录与管理。",
+        coverA: "#dfeef9",
+        coverB: "#98c9e9"
+      },
+      {
+        title: "偏学习与教室",
+        body: "选“晨雾天青”。它对课堂、课程卡片和答题反馈更友好，不会显得太冷。",
+        coverA: "#eef8fc",
+        coverB: "#d9eef5"
+      },
+      {
+        title: "偏路线与地形",
+        body: "选“峡湾天青”。它和地形、线路、山谷、坡向这些语义更天然，适合路书页做主导。",
+        coverA: "#e6faf7",
+        coverB: "#c7ece7"
+      }
+    ];
+
+    const tokenDefs = [
+      { key: "primary", label: "Primary", role: "主操作 / 主导航" },
+      { key: "secondary", label: "Secondary", role: "次级强调 / 地形语义" },
+      { key: "accent", label: "Accent", role: "暖强调 / 学习提示" },
+      { key: "bg", label: "Background", role: "主背景" },
+      { key: "card", label: "Card", role: "卡片背景" },
+      { key: "elevated", label: "Elevated", role: "抬升层" },
+      { key: "text", label: "Text", role: "主文字" },
+      { key: "text-soft", label: "Text Soft", role: "次要文字" },
+      { key: "border", label: "Border", role: "边框与分割线" },
+      { key: "success", label: "Success", role: "系统成功态" },
+      { key: "warning", label: "Warning", role: "系统谨慎态" },
+      { key: "error", label: "Error", role: "系统错误态" },
+      { key: "info", label: "Info", role: "信息提示态" }
+    ];
+
+    const root = document.documentElement;
+    const presetGrid = document.getElementById("preset-grid");
+    const tokenGrid = document.getElementById("token-grid");
+    const optionGrid = document.getElementById("option-grid");
+    const themeJson = document.getElementById("theme-json");
+    const themeCss = document.getElementById("theme-css");
+    const sceneSwitcher = document.getElementById("scene-switcher");
+    const focusPanels = Array.from(document.querySelectorAll(".focus-panel"));
+
+    const controls = {
+      primaryHue: document.getElementById("primaryHue"),
+      primarySaturation: document.getElementById("primarySaturation"),
+      primaryLightness: document.getElementById("primaryLightness"),
+      secondaryHue: document.getElementById("secondaryHue"),
+      accentHue: document.getElementById("accentHue"),
+      contrastBoost: document.getElementById("contrastBoost"),
+      atmosphere: document.getElementById("atmosphere"),
+      primaryPicker: document.getElementById("primaryPicker")
+    };
+
+    const outputs = {
+      primaryHue: document.getElementById("primaryHueValue"),
+      primarySaturation: document.getElementById("primarySaturationValue"),
+      primaryLightness: document.getElementById("primaryLightnessValue"),
+      secondaryHue: document.getElementById("secondaryHueValue"),
+      accentHue: document.getElementById("accentHueValue"),
+      contrastBoost: document.getElementById("contrastBoostValue"),
+      atmosphere: document.getElementById("atmosphereValue")
+    };
+
+    let activePresetId = "glacier";
+    let activeScene = "all";
+
+    function clamp(n, min, max) {
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function hslToHex(h, s, l) {
+      s /= 100;
+      l /= 100;
+      const c = (1 - Math.abs(2 * l - 1)) * s;
+      const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+      const m = l - c / 2;
+      let r = 0;
+      let g = 0;
+      let b = 0;
+
+      if (h < 60) [r, g, b] = [c, x, 0];
+      else if (h < 120) [r, g, b] = [x, c, 0];
+      else if (h < 180) [r, g, b] = [0, c, x];
+      else if (h < 240) [r, g, b] = [0, x, c];
+      else if (h < 300) [r, g, b] = [x, 0, c];
+      else [r, g, b] = [c, 0, x];
+
+      const toHex = (v) => Math.round((v + m) * 255).toString(16).padStart(2, "0");
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+    }
+
+    function hexToHsl(hex) {
+      const r = parseInt(hex.slice(1, 3), 16) / 255;
+      const g = parseInt(hex.slice(3, 5), 16) / 255;
+      const b = parseInt(hex.slice(5, 7), 16) / 255;
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      let h = 0;
+      let s = 0;
+      const l = (max + min) / 2;
+      const d = max - min;
+
+      if (d !== 0) {
+        s = d / (1 - Math.abs(2 * l - 1));
+        switch (max) {
+          case r:
+            h = 60 * (((g - b) / d) % 6);
+            break;
+          case g:
+            h = 60 * (((b - r) / d) + 2);
+            break;
+          default:
+            h = 60 * (((r - g) / d) + 4);
+            break;
+        }
+      }
+
+      if (h < 0) h += 360;
+      return {
+        h: Math.round(h),
+        s: Math.round(s * 100),
+        l: Math.round(l * 100)
+      };
+    }
+
+    function rgbaFromHex(hex, alpha) {
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function mixHex(hexA, hexB, weight) {
+      const a = [
+        parseInt(hexA.slice(1, 3), 16),
+        parseInt(hexA.slice(3, 5), 16),
+        parseInt(hexA.slice(5, 7), 16)
+      ];
+      const b = [
+        parseInt(hexB.slice(1, 3), 16),
+        parseInt(hexB.slice(3, 5), 16),
+        parseInt(hexB.slice(5, 7), 16)
+      ];
+      const mixed = a.map((v, i) => Math.round(v * (1 - weight) + b[i] * weight));
+      return `#${mixed.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
+    }
+
+    function highlightPreset(id) {
+      document.querySelectorAll(".preset").forEach((button) => {
+        button.classList.toggle("active", button.dataset.id === id);
+      });
+    }
+
+    function getPresetById(id) {
+      return presets.find((preset) => preset.id === id) || null;
+    }
+
+    function setControlValues(preset) {
+      activePresetId = preset.id;
+      controls.primaryHue.value = preset.primaryHue;
+      controls.primarySaturation.value = preset.primarySaturation;
+      controls.primaryLightness.value = preset.primaryLightness;
+      controls.secondaryHue.value = preset.secondaryHue;
+      controls.accentHue.value = preset.accentHue;
+      controls.contrastBoost.value = preset.contrastBoost;
+      controls.atmosphere.value = preset.atmosphere;
+      controls.primaryPicker.value = hslToHex(preset.primaryHue, preset.primarySaturation, preset.primaryLightness);
+      highlightPreset(preset.id);
+      applyTheme();
+    }
+
+    function describeState(state, preset) {
+      const contrastLabel =
+        state.contrastBoost >= 112 ? "高辨识强对比" :
+        state.contrastBoost >= 104 ? "清晰偏硬朗" :
+        state.contrastBoost <= 95 ? "柔和轻对比" :
+        "均衡清晰";
+
+      const atmosphereLabel =
+        state.atmosphere >= 56 ? "雾感更明显" :
+        state.atmosphere >= 44 ? "带空气层次" :
+        state.atmosphere <= 28 ? "更干净硬朗" :
+        "薄雾天青";
+
+      let moodTitle = "冷静可信";
+      let moodMeta = "适合操作面板与地图叠层";
+      let useCase = "主站默认主题";
+      let useCaseMeta = "推荐从这个版本落地";
+      let lead = "这套颜色目前更适合作为全站默认主题。";
+      let bullets = [
+        "主色结构稳定，适合导航和关键按钮。",
+        "暖强调不会抢走危险色的注意力。",
+        "适合预报、路书、课堂和测验共用。"
+      ];
+
+      if (preset?.id === "classroom" || state.primaryLightness >= 47 || state.atmosphere >= 54) {
+        moodTitle = "更友好的学习感";
+        moodMeta = "适合课程列表、讲解与复盘";
+        useCase = "课堂与测验优先";
+        useCaseMeta = "课程系统会更温和";
+        lead = "这套颜色更偏学习导向，教室和测验会更舒服。";
+        bullets = [
+          "背景更通透，长时间阅读更轻松。",
+          "暖强调适合复盘、提示和下一步学习动作。",
+          "比纯专业作业风格更温和。"
+        ];
+      } else if (preset?.id === "mineral" || preset?.id === "night" || state.contrastBoost >= 110) {
+        moodTitle = "专业作业感更强";
+        moodMeta = "适合地图、预报和管理界面";
+        useCase = "地图/预报优先";
+        useCaseMeta = "高信息密度更稳";
+        lead = "这套颜色的专业感更强，适合预报、地图和记录系统。";
+        bullets = [
+          "深一些的主色有利于强调结构和层级。",
+          "高对比让数字、标签和状态更利落。",
+          "更像专业工具，而不是内容平台。"
+        ];
+      } else if (preset?.id === "fjord" || state.secondaryHue <= 172) {
+        moodTitle = "路线与地形语义更强";
+        moodMeta = "适合路书、地形和山谷语义";
+        useCase = "路书页主导";
+        useCaseMeta = "适合线路浏览";
+        lead = "这套颜色会让路线和地形相关页面更自然。";
+        bullets = [
+          "蓝绿次色更适合脊线、谷地、坡向等标签。",
+          "路书标签之间的分工更明显。",
+          "仍然保留了专业系统的冷静感。"
+        ];
+      }
+
+      return {
+        contrastLabel,
+        atmosphereLabel,
+        moodTitle,
+        moodMeta,
+        useCase,
+        useCaseMeta,
+        lead,
+        bullets
+      };
+    }
+
+    function setText(id, text) {
+      const node = document.getElementById(id);
+      if (node) node.textContent = text;
+    }
+
+    function renderDiagnostics(description) {
+      setText("diagnosticLead", description.lead);
+      const list = document.getElementById("diagnosticList");
+      list.innerHTML = "";
+      description.bullets.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      });
+    }
+
+    function renderLiveSummary(vars, state, preset, description) {
+      const presetName = preset ? preset.name : "自定义天青";
+      const presetNote = preset ? preset.note : "这是一个自定义天青版本，适合继续往你最想要的方向微调。";
+
+      setText("livePrimaryHex", vars.primary);
+      setText("livePrimaryMeta", `Hue ${state.primaryHue}° / Sat ${state.primarySaturation}%`);
+      setText("liveAccentHex", vars.accent);
+      setText("liveAccentMeta", `暖强调 ${state.accentHue}° / 学习提示`);
+      setText("liveContrastLabel", description.contrastLabel);
+      setText("liveAtmosphereLabel", description.atmosphereLabel);
+      setText("activeThemeName", presetName);
+      setText("activeThemeNote", presetNote);
+      setText("themeSignature", `${description.moodTitle}的山地操作主题`);
+      setText("themeNarrative", `${presetNote} 这套配色更适合做 ${description.useCase}，同时保持 EAWS 危险色独立。`);
+
+      setText("stageThemeTitle", presetName);
+      setText("stagePrimaryValue", vars.primary);
+      setText("stageSecondaryValue", vars.secondary);
+      setText("stageAccentValue", vars.accent);
+      setText("stageMoodValue", description.moodTitle);
+      setText("stageMoodMeta", description.moodMeta);
+      setText("stageContrastValue", description.contrastLabel);
+      setText("stageContrastMeta", "文字优先级清楚，信息密度可控");
+      setText("stageAtmosphereValue", description.atmosphereLabel);
+      setText("stageAtmosphereMeta", "用于背景空气感与层次铺垫");
+      setText("stageUseCaseValue", description.useCase);
+      setText("stageUseCaseMeta", description.useCaseMeta);
+      renderDiagnostics(description);
+    }
+
+    function applySceneFocus(scene) {
+      activeScene = scene;
+      document.querySelectorAll("#scene-switcher button").forEach((button) => {
+        button.classList.toggle("active", button.dataset.scene === scene);
+      });
+
+      const sceneLabelMap = {
+        all: "全局联动",
+        forecast: "聚焦预报",
+        route: "聚焦路书",
+        classroom: "聚焦教室",
+        quiz: "聚焦测验"
+      };
+
+      setText("liveFocusLabel", sceneLabelMap[scene]);
+
+      focusPanels.forEach((panel) => {
+        const matches = panel.dataset.scene === scene;
+        panel.classList.toggle("is-featured", scene === "all" ? false : matches);
+        panel.classList.toggle("is-muted", scene === "all" ? false : !matches);
+      });
+    }
+
+    function applyTheme() {
+      const state = {
+        primaryHue: Number(controls.primaryHue.value),
+        primarySaturation: Number(controls.primarySaturation.value),
+        primaryLightness: Number(controls.primaryLightness.value),
+        secondaryHue: Number(controls.secondaryHue.value),
+        accentHue: Number(controls.accentHue.value),
+        contrastBoost: Number(controls.contrastBoost.value),
+        atmosphere: Number(controls.atmosphere.value)
+      };
+
+      Object.entries(outputs).forEach(([key, output]) => {
+        const unit = key.includes("Hue") ? "°" : "%";
+        output.textContent = `${state[key]}${unit}`;
+      });
+
+      const primary = hslToHex(state.primaryHue, state.primarySaturation, state.primaryLightness);
+      const primaryStrong = hslToHex(state.primaryHue, clamp(state.primarySaturation + 4, 0, 100), clamp(state.primaryLightness - 8, 0, 100));
+      const secondary = hslToHex(state.secondaryHue, clamp(state.primarySaturation - 10, 30, 84), clamp(state.primaryLightness - 4, 26, 48));
+      const accent = hslToHex(state.accentHue, 58, 56);
+
+      const bg = hslToHex(state.primaryHue, 40, clamp(97 - (state.contrastBoost - 100) * 0.15, 92, 98));
+      const card = hslToHex(state.primaryHue, 28, 99);
+      const elevated = hslToHex(state.primaryHue, 42, clamp(94 - state.atmosphere * 0.05, 88, 96));
+      const text = hslToHex(state.primaryHue + 4, 34, clamp(18 - (state.contrastBoost - 100) * 0.08, 13, 22));
+      const textSoft = hslToHex(state.primaryHue + 2, 18, 44);
+      const textDim = hslToHex(state.primaryHue, 18, 63);
+      const border = hslToHex(state.primaryHue - 2, 28, 87);
+      const success = mixHex(secondary, "#18A56F", 0.35);
+      const warning = mixHex(accent, "#C58017", 0.18);
+      const error = mixHex("#C94B4B", primaryStrong, 0.08);
+      const info = mixHex(primary, "#42A6E8", 0.18);
+      const heroA = mixHex(bg, "#FFFFFF", 0.24);
+      const heroB = mixHex(primary, "#FFFFFF", 0.78);
+      const heroC = rgbaFromHex(primary, clamp(state.atmosphere / 180, 0.14, 0.36).toFixed(2));
+      const accentInk = mixHex(accent, "#65410E", 0.52);
+
+      const vars = {
+        bg,
+        card,
+        elevated,
+        text,
+        "text-soft": textSoft,
+        "text-dim": textDim,
+        border,
+        primary,
+        "primary-strong": primaryStrong,
+        "primary-soft": rgbaFromHex(primary, 0.1),
+        "primary-veil": rgbaFromHex(primary, 0.16),
+        "primary-border-soft": rgbaFromHex(primary, 0.24),
+        secondary,
+        "secondary-soft": rgbaFromHex(secondary, 0.12),
+        "secondary-veil": rgbaFromHex(secondary, 0.18),
+        "secondary-border-soft": rgbaFromHex(secondary, 0.24),
+        accent,
+        "accent-soft": rgbaFromHex(accent, 0.16),
+        "accent-veil": rgbaFromHex(accent, 0.22),
+        "accent-ink": accentInk,
+        success,
+        "success-soft": rgbaFromHex(success, 0.14),
+        warning,
+        "warning-soft": rgbaFromHex(warning, 0.14),
+        error,
+        "error-soft": rgbaFromHex(error, 0.14),
+        info,
+        "info-soft": rgbaFromHex(info, 0.14),
+        "hero-a": heroA,
+        "hero-b": heroB,
+        "hero-c": heroC
+      };
+
+      Object.entries(vars).forEach(([key, value]) => root.style.setProperty(`--${key}`, value));
+      controls.primaryPicker.value = primary;
+
+      const preset = getPresetById(activePresetId);
+      const description = describeState(state, preset);
+
+      renderTokens(vars);
+      renderJson(vars, preset, description, state);
+      renderCss(vars);
+      renderLiveSummary(vars, state, preset, description);
+      applySceneFocus(activeScene);
+    }
+
+    function renderTokens(vars) {
+      tokenGrid.innerHTML = "";
+      tokenDefs.forEach((token) => {
+        const card = document.createElement("div");
+        card.className = "swatch";
+        card.innerHTML = `
+          <div class="swatch-head">
+            <div class="swatch-color" style="--color:${vars[token.key]};"></div>
+            <div>
+              <small>${token.label}</small>
+              <strong>${token.role}</strong>
+            </div>
+          </div>
+          <code>${vars[token.key]}</code>
+        `;
+        tokenGrid.appendChild(card);
+      });
+
+      [
+        { label: "EAWS 1", value: getComputedStyle(root).getPropertyValue("--eaws-low").trim() },
+        { label: "EAWS 2", value: getComputedStyle(root).getPropertyValue("--eaws-moderate").trim() },
+        { label: "EAWS 3", value: getComputedStyle(root).getPropertyValue("--eaws-considerable").trim() },
+        { label: "EAWS 4", value: getComputedStyle(root).getPropertyValue("--eaws-high").trim() },
+        { label: "EAWS 5", value: getComputedStyle(root).getPropertyValue("--eaws-extreme").trim() }
+      ].forEach((token) => {
+        const card = document.createElement("div");
+        card.className = "swatch";
+        card.innerHTML = `
+          <div class="swatch-head">
+            <div class="swatch-color" style="--color:${token.value};"></div>
+            <div>
+              <small>${token.label}</small>
+              <strong>域保留色</strong>
+            </div>
+          </div>
+          <code>${token.value}</code>
+        `;
+        tokenGrid.appendChild(card);
+      });
+    }
+
+    function renderJson(vars, preset, description, state) {
+      const payload = {
+        theme_name: preset ? preset.name : "自定义天青",
+        intended_for: ["forecast", "guidebook", "classroom", "quiz"],
+        preset_source: activePresetId || "custom",
+        controls: state,
+        color: {
+          primary: vars.primary,
+          secondary: vars.secondary,
+          accent: vars.accent,
+          background: vars.bg,
+          card: vars.card,
+          elevated: vars.elevated,
+          text: vars.text,
+          text_muted: vars["text-soft"],
+          border: vars.border,
+          semantic: {
+            success: vars.success,
+            warning: vars.warning,
+            error: vars.error,
+            info: vars.info
+          },
+          eaws_locked: true
+        },
+        style: {
+          mood: [description.moodTitle, description.contrastLabel, description.atmosphereLabel],
+          genre: "mountain operations system",
+          whitespace: "generous macro spacing, disciplined card density",
+          contrast_strategy: "dark-on-light dominant",
+          recommended_use_case: description.useCase
+        }
+      };
+      themeJson.textContent = JSON.stringify(payload, null, 2);
+    }
+
+    function renderCss(vars) {
+      const css = `:root {
+  --token-bg: ${vars.bg};
+  --token-surface: ${vars.card};
+  --token-surface-muted: ${vars.elevated};
+  --token-text: ${vars.text};
+  --token-text-muted: ${vars["text-soft"]};
+  --token-border: ${vars.border};
+  --token-brand: ${vars.primary};
+  --token-brand-hover: ${vars["primary-strong"]};
+  --token-brand-soft: ${vars["primary-soft"]};
+  --token-secondary: ${vars.secondary};
+  --token-accent: ${vars.accent};
+  --token-success: ${vars.success};
+  --token-warning: ${vars.warning};
+  --token-error: ${vars.error};
+  --token-info: ${vars.info};
+}`;
+      themeCss.textContent = css;
+    }
+
+    function renderPresets() {
+      presetGrid.innerHTML = "";
+      presets.forEach((preset) => {
+        const primary = hslToHex(preset.primaryHue, preset.primarySaturation, preset.primaryLightness);
+        const bg = hslToHex(preset.primaryHue, 42, 96);
+        const ink = hslToHex(preset.primaryHue + 4, 34, 22);
+        const button = document.createElement("button");
+        button.className = "preset";
+        button.dataset.id = preset.id;
+        button.style.setProperty("--a", bg);
+        button.style.setProperty("--b", mixHex(primary, "#FFFFFF", 0.68));
+        button.style.setProperty("--ink", ink);
+        button.innerHTML = `<small>${preset.note}</small><strong>${preset.name}</strong>`;
+        button.addEventListener("click", () => setControlValues(preset));
+        presetGrid.appendChild(button);
+      });
+    }
+
+    function renderOptions() {
+      optionGrid.innerHTML = "";
+      optionCards.forEach((option) => {
+        const card = document.createElement("article");
+        card.className = "option-card";
+        card.innerHTML = `
+          <div class="option-cover" style="--cover-a:${option.coverA}; --cover-b:${option.coverB};"></div>
+          <div class="body">
+            <h4>${option.title}</h4>
+            <p>${option.body}</p>
+          </div>
+        `;
+        optionGrid.appendChild(card);
+      });
+    }
+
+    sceneSwitcher.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-scene]");
+      if (!button) return;
+      applySceneFocus(button.dataset.scene);
+    });
+
+    controls.primaryPicker.addEventListener("input", (event) => {
+      const hsl = hexToHsl(event.target.value);
+      controls.primaryHue.value = hsl.h;
+      controls.primarySaturation.value = hsl.s;
+      controls.primaryLightness.value = hsl.l;
+      activePresetId = "";
+      highlightPreset("");
+      applyTheme();
+    });
+
+    Object.entries(controls).forEach(([key, control]) => {
+      if (key === "primaryPicker") return;
+      control.addEventListener("input", () => {
+        activePresetId = "";
+        highlightPreset("");
+        applyTheme();
+      });
+    });
+
+    document.getElementById("resetTheme").addEventListener("click", () => {
+      setControlValues(presets[0]);
+    });
+
+    document.getElementById("copyTokens").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(themeJson.textContent);
+      } catch (error) {
+        console.error(error);
+      }
+    });
+
+    document.getElementById("copyCss").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(themeCss.textContent);
+      } catch (error) {
+        console.error(error);
+      }
+    });
+
+    renderPresets();
+    renderOptions();
+    applySceneFocus("all");
+    setControlValues(presets[0]);
+  </script>
+</body>
+</html>

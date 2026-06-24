@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konyu — System Overview</title>
+<style>
+  :root {
+    --surface: oklch(0.145 0 0);
+    --panel: oklch(0.205 0 0);
+    --subtle: oklch(0.269 0 0);
+    --divider: oklch(1 0 0 / 10%);
+    --on-surface: oklch(0.985 0 0);
+    --on-subtle: oklch(0.708 0 0);
+    --action: oklch(0.922 0 0);
+    --on-action: oklch(0.145 0 0);
+    --focus-ring: oklch(0.556 0 0);
+    --status-ok: oklch(0.596 0.163 163.225);
+    --status-caution: oklch(0.828 0.189 84.429);
+    --danger-low: #78b943;
+    --danger-moderate: #f5d327;
+    --danger-considerable: #f08533;
+    --danger-high: #d64545;
+    --danger-extreme: #5e2d79;
+    --react-blue: #61dafb;
+    --vue-green: #42b883;
+    --payload-orange: #e8612c;
+    --postgres-blue: #336791;
+    --nuxt-green: #00dc82;
+    --tailwind: #38bdf8;
+    --font: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace;
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--surface);
+    color: var(--on-surface);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── Layout ─── */
+  .page { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  .header {
+    border-bottom: 1px solid var(--divider);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-family: var(--font);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--on-surface);
+  }
+
+  .logo span { color: var(--danger-high); }
+
+  .tagline {
+    font-size: 0.75rem;
+    color: var(--on-subtle);
+    font-family: var(--font);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    margin-top: 1.5rem;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .nav-tab {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.8125rem;
+    font-family: var(--font);
+    color: var(--on-subtle);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 150ms, border-color 150ms;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover { color: var(--on-surface); }
+  .nav-tab.active {
+    color: var(--on-surface);
+    border-bottom-color: var(--action);
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: var(--font);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--on-subtle);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  /* ─── Cards ─── */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--divider);
+    border-radius: 6px;
+    padding: 1.25rem;
+  }
+
+  .card-title {
+    font-family: var(--font);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--on-subtle);
+    margin-bottom: 0.75rem;
+  }
+
+  /* ─── Section 1: Why Two Frameworks ─── */
+  .framework-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 700px) { .framework-split { grid-template-columns: 1fr; } }
+
+  .framework-card {
+    background: var(--panel);
+    border: 1px solid var(--divider);
+    border-radius: 6px;
+    padding: 1.5rem;
+  }
+
+  .framework-card.react { border-top: 3px solid var(--react-blue); }
+  .framework-card.nuxt  { border-top: 3px solid var(--nuxt-green); }
+
+  .framework-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font);
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+  .framework-url {
+    font-family: var(--font);
+    font-size: 0.75rem;
+    color: var(--on-subtle);
+    margin-bottom: 1rem;
+    padding: 0.3rem 0.6rem;
+    background: var(--subtle);
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .role-tag {
+    display: inline-block;
+    font-family: var(--font);
+    font-size: 0.6875rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    margin: 0.15rem;
+  }
+
+  .role-admin { background: oklch(0.205 0.04 260 / 40%); color: #93c5fd; }
+  .role-observer { background: oklch(0.205 0.04 145 / 40%); color: #86efac; }
+  .role-public { background: oklch(0.269 0 0); color: var(--on-subtle); }
+
+  .why-not-merge {
+    background: var(--subtle);
+    border: 1px solid var(--divider);
+    border-radius: 6px;
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .why-not-title {
+    font-family: var(--font);
+    font-size: 0.75rem;
+    color: var(--on-subtle);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .reason-row {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--divider);
+    font-size: 0.8125rem;
+  }
+  .reason-row:last-child { border-bottom: none; }
+
+  .reason-icon { color: var(--on-subtle); flex-shrink: 0; }
+
+  /* ─── Section 2: Architecture ─── */
+  .arch-diagram {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .arch-row {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .arch-row.three { grid-template-columns: repeat(3, 1fr); }
+  .arch-row.two { grid-template-columns: 1fr 2fr; }
+  .arch-row.one { grid-template-columns: 1fr; }
+
+  @media (max-width: 700px) {
+    .arch-row.three, .arch-row.two { grid-template-columns: 1fr; }
+  }
+
+  .node {
+    background: var(--panel);
+    border: 1px solid var(--divider);
+    border-radius: 6px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: border-color 150ms;
+    position: relative;
+  }
+
+  .node:hover { border-color: oklch(0.708 0 0); }
+  .node.selected { border-color: var(--action); }
+
+  .node-label {
+    font-family: var(--font);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--on-subtle);
+    margin-bottom: 0.4rem;
+  }
+
+  .node-name {
+    font-family: var(--font);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .node-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .tech-chip {
+    font-family: var(--font);
+    font-size: 0.625rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 2px;
+    background: var(--subtle);
+    color: var(--on-subtle);
+  }
+
+  .node-detail {
+    display: none;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--divider);
+    font-size: 0.8125rem;
+    color: var(--on-subtle);
+    line-height: 1.6;
+  }
+
+  .node.selected .node-detail { display: block; }
+
+  .node-port { font-family: var(--font); font-size: 0.75rem; }
+  .port-badge {
+    display: inline-block;
+    background: var(--subtle);
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    font-family: var(--font);
+    font-size: 0.6875rem;
+    color: var(--on-subtle);
+    margin-left: 0.3rem;
+  }
+
+  .arrow-down {
+    text-align: center;
+    color: var(--on-subtle);
+    font-size: 1.25rem;
+    padding: 0.25rem;
+  }
+
+  .db-node { border-left: 3px solid var(--postgres-blue); }
+  .cms-node { border-left: 3px solid var(--payload-orange); }
+  .react-node { border-left: 3px solid var(--react-blue); }
+  .vue-node { border-left: 3px solid var(--nuxt-green); }
+  .api-node { border-left: 3px solid var(--tailwind); }
+
+  /* ─── Section 3: Data Flow ─── */
+  .flow-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .flow-item {
+    background: var(--panel);
+    border: 1px solid var(--divider);
+    border-radius: 6px;
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .flow-number {
+    font-family: var(--font);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--on-subtle);
+    line-height: 1;
+    padding-top: 0.2rem;
+  }
+
+  .flow-title {
+    font-family: var(--font);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-family: var(--font);
+    font-size: 0.75rem;
+    color: var(--on-subtle);
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .flow-arrow { color: oklch(0.5 0 0); }
+
+  .code-tag {
+    font-family: var(--font);
+    font-size: 0.6875rem;
+    background: var(--subtle);
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+    color: oklch(0.8 0.1 200);
+  }
+
+  .method-tag {
+    font-family: var(--font);
+    font-size: 0.6875rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+  }
+
+  .get { background: oklch(0.4 0.15 155 / 40%); color: #86efac; }
+  .post { background: oklch(0.4 0.1 210 / 40%); color: #93c5fd; }
+  .patch { background: oklch(0.5 0.15 70 / 40%); color: #fde68a; }
+
+  /* ─── Section 4: Design System ─── */
+  .ds-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+    align-items: stretch;
+  }
+
+  @media (max-width: 800px) { .ds-flow { grid-template-columns: 1fr; } }
+
+  .ds-node {
+    background: var(--panel);
+    border: 1px solid var(--divider);
+    padding: 1.25rem;
+    position: relative;
+    text-align: center;
+  }
+
+  .ds-node:first-child { border-radius: 6px 0 0 6px; }
+  .ds-node:last-child { border-radius: 0 6px 6px 0; }
+  .ds-node + .ds-node { border-left: none; }
+
+  .ds-node-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+  .ds-node-title {
+    font-family: var(--font);
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .ds-node-sub {
+    font-family: var(--font);
+    font-size: 0.625rem;
+    color: var(--on-subtle);
+    line-height: 1.5;
+  }
+
+  .ds-connect {
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--on-subtle);
+    font-size: 1rem;
+    z-index: 1;
+    background: var(--surface);
+    padding: 2px;
+  }
+
+  @media (max-width: 800px) {
+    .ds-node:first-child { border-radius: 6px 6px 0 0; }
+    .ds-node:last-child { border-radius: 0 0 6px 6px; }
+    .ds-node + .ds-node { border-left: 1px solid var(--divider); border-top: none; }
+    .ds-connect { right: auto; bottom: -12px; top: auto; left: 50%; transform: translateX(-50%) rotate(90deg); }
+  }
+
+  /* Token preview */
+  .token-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .token-item {
+    background: var(--panel);
+    border: 1px solid var(--divider);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .token-swatch {
+    height: 40px;
+  }
+
+  .token-info {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .token-name {
+    font-family: var(--font);
+    font-size: 0.6875rem;
+    color: var(--on-surface);
+    font-weight: 600;
+  }
+
+  .token-value {
+    font-family: var(--font);
+    font-size: 0.625rem;
+    color: var(--on-subtle);
+    margin-top: 0.1rem;
+  }
+
+  /* ─── Section 5: Logging ─── */
+  .log-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 700px) { .log-split { grid-template-columns: 1fr; } }
+
+  .log-card {
+    background: var(--panel);
+    border: 1px solid var(--divider);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .log-header {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .log-header-icon { font-size: 1rem; }
+
+  .log-header-title {
+    font-family: var(--font);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .log-header-sub {
+    font-family: var(--font);
+    font-size: 0.625rem;
+    color: var(--on-subtle);
+    margin-top: 0.1rem;
+  }
+
+  .log-content {
+    padding: 1rem;
+    font-family: var(--font);
+    font-size: 0.6875rem;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+
+  .log-ai { border-top: 3px solid var(--tailwind); }
+  .log-dev { border-top: 3px solid var(--nuxt-green); }
+
+  .json-line { color: var(--on-subtle); }
+  .json-key { color: #93c5fd; }
+  .json-str { color: #86efac; }
+  .json-num { color: #fde68a; }
+  .json-arr { color: var(--on-subtle); }
+
+  .md-h2 { color: var(--on-surface); font-size: 0.8125rem; margin-top: 0.5rem; }
+  .md-bold { color: oklch(0.85 0 0); }
+  .md-muted { color: var(--on-subtle); }
+  .md-item { padding-left: 0.75rem; color: var(--on-subtle); }
+
+  .log-struct {
+    background: var(--subtle);
+    border: 1px solid var(--divider);
+    border-radius: 6px;
+    padding: 1rem;
+    font-family: var(--font);
+    font-size: 0.75rem;
+    color: var(--on-subtle);
+    line-height: 1.8;
+    margin-top: 1.5rem;
+  }
+
+  .log-struct .dir { color: #93c5fd; }
+  .log-struct .file { color: var(--on-surface); }
+  .log-struct .comment { color: oklch(0.5 0 0); }
+
+  /* Util */
+  .mt-1 { margin-top: 0.25rem; }
+  .mt-2 { margin-top: 0.5rem; }
+  .mt-3 { margin-top: 0.75rem; }
+  .mt-4 { margin-top: 1rem; }
+  .mt-6 { margin-top: 1.5rem; }
+  .mb-4 { margin-bottom: 1rem; }
+  .text-muted { color: var(--on-subtle); }
+  .text-sm { font-size: 0.8125rem; }
+  .text-xs { font-family: var(--font); font-size: 0.75rem; }
+  .font-mono { font-family: var(--font); }
+  .pill {
+    display: inline-block; border-radius: 3px;
+    font-family: var(--font); font-size: 0.625rem;
+    padding: 0.15rem 0.4rem;
+  }
+
+  /* danger pills */
+  .d1 { background: #78b943; color: #000; }
+  .d2 { background: #f5d327; color: #000; }
+  .d3 { background: #f08533; color: #000; }
+  .d4 { background: #d64545; color: #fff; }
+  .d5 { background: #5e2d79; color: #fff; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="logo">Konyu</div>
+      <div class="tagline">Mountain Risk OS — System Overview</div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="showSection('why')">为什么 React + Vue</button>
+      <button class="nav-tab" onclick="showSection('arch')">系统架构</button>
+      <button class="nav-tab" onclick="showSection('flow')">数据流动</button>
+      <button class="nav-tab" onclick="showSection('ds')">Design System</button>
+      <button class="nav-tab" onclick="showSection('log')">日志系统</button>
+    </nav>
+  </header>
+
+  <!-- ═══ SECTION 1: WHY TWO FRAMEWORKS ═══ -->
+  <section id="why" class="section active">
+    <div class="section-title">Section 01 — 双框架架构</div>
+
+    <p class="text-sm text-muted mb-4">
+      Vue 和 React 同时出现不是错误，而是<strong style="color:var(--on-surface)">功能分工</strong>的有意设计。<br>
+      两套框架服务于不同的用户角色和技术需求。
+    </p>
+
+    <div class="framework-split">
+      <!-- React / Next.js -->
+      <div class="framework-card react">
+        <div class="framework-badge">
+          <span class="dot" style="background:var(--react-blue)"></span>
+          <span style="color:var(--react-blue)">React + Next.js 15</span>
+        </div>
+        <div class="font-mono" style="font-size:0.75rem;color:var(--on-subtle);margin-bottom:0.75rem">konyu-backend/</div>
+        <div class="framework-url">localhost:3002</div>
+        <div style="font-size:0.8125rem;margin-bottom:1rem;line-height:1.6">
+          <strong>Payload CMS 全栈一体</strong>：一个 Next.js 进程包含三件事：
+          <ul style="margin-top:0.5rem;padding-left:1.25rem;color:var(--on-subtle);font-size:0.8125rem">
+            <li>/admin → CMS 管理后台</li>
+            <li>/api/* → REST + GraphQL API（自动生成）</li>
+            <li>/ → 公开前台（预报展示）</li>
+          </ul>
+        </div>
+        <div style="font-size:0.75rem;color:var(--on-subtle);margin-bottom:0.5rem">用户角色：</div>
+        <div>
+          <span class="role-tag role-admin">管理员</span>
+          <span class="role-tag role-admin">内容编辑</span>
+          <span class="role-tag role-public">公众</span>
+        </div>
+        <div style="margin-top:1rem;font-size:0.75rem;color:var(--on-subtle)">
+          <div style="margin-bottom:0.3rem">技术选型原因：</div>
+          <div class="text-xs" style="line-height:1.7;color:var(--on-subtle)">
+            ✓ Payload 自动生成完整 CMS（无需手写管理面板）<br>
+            ✓ 内置权限系统、草稿/发布、版本控制<br>
+            ✓ TypeScript 类型自动生成<br>
+            ✓ PostgreSQL 适配器，自动迁移
+          </div>
+        </div>
+      </div>
+
+      <!-- Nuxt / Vue -->
+      <div class="framework-card nuxt">
+        <div class="framework-badge">
+          <span class="dot" style="background:var(--nuxt-green)"></span>
+          <span style="color:var(--nuxt-green)">Vue 3 + Nuxt 4</span>
+        </div>
+        <div class="font-mono" style="font-size:0.75rem;color:var(--on-subtle);margin-bottom:0.75rem">konyu-web/</div>
+        <div class="framework-url">localhost:3001</div>
+        <div style="font-size:0.8125rem;margin-bottom:1rem;line-height:1.6">
+          <strong>地图与野外操作系统</strong>：专门处理 Next.js 不擅长的部分：
+          <ul style="margin-top:0.5rem;padding-left:1.25rem;color:var(--on-subtle);font-size:0.8125rem">
+            <li>Mapbox GL 交互式地形地图</li>
+            <li>野外观测数据录入表单</li>
+            <li>雪崩事件记录</li>
+            <li>PDF 报告生成（Puppeteer）</li>
+            <li>地形分析（Three.js + Python）</li>
+          </ul>
+        </div>
+        <div style="font-size:0.75rem;color:var(--on-subtle);margin-bottom:0.5rem">用户角色：</div>
+        <div>
+          <span class="role-tag role-observer">野外观测员</span>
+          <span class="role-tag role-observer">雪崩预报员</span>
+        </div>
+        <div style="margin-top:1rem;font-size:0.75rem;color:var(--on-subtle)">
+          <div style="margin-bottom:0.3rem">技术选型原因：</div>
+          <div class="text-xs" style="line-height:1.7;color:var(--on-subtle)">
+            ✓ Mapbox GL 在 SSR 中有兼容性问题（Next.js 难以处理）<br>
+            ✓ Nuxt 服务端可直接调用 Python 脚本<br>
+            ✓ SPA 精细控制复杂地图交互<br>
+            ✓ 独立部署 = 独立迭代周期
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Communication -->
+    <div class="card mt-4">
+      <div class="card-title">两个系统如何通信</div>
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center">
+        <div>
+          <div class="font-mono" style="font-size:0.875rem;color:var(--nuxt-green)">Nuxt 地图端</div>
+          <div class="text-xs text-muted mt-1">useApiClient.ts<br>useCachedApiData.ts</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:0.75rem;font-family:var(--font);color:var(--on-subtle)">HTTP + JWT</div>
+          <div style="font-size:1.5rem;color:var(--on-subtle)">→</div>
+          <div style="font-family:var(--font);font-size:0.625rem;color:var(--on-subtle)">Authorization: JWT …</div>
+        </div>
+        <div>
+          <div class="font-mono" style="font-size:0.875rem;color:var(--payload-orange)">Next.js API</div>
+          <div class="text-xs text-muted mt-1">:3002/api/*<br>Payload CMS</div>
+        </div>
+      </div>
+      <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--divider);font-family:var(--font);font-size:0.6875rem;color:var(--on-subtle)">
+        开发环境：Nuxt 自动识别端口 3001 → 请求指向 http://127.0.0.1:3002/api<br>
+        生产环境：Nuxt 与 Next.js 同域部署，使用相对路径 /api/*
+      </div>
+    </div>
+
+    <!-- Why not merge -->
+    <div class="why-not-merge mt-4">
+      <div class="why-not-title">为什么不合并成一个框架？</div>
+      <div class="reason-row">
+        <div class="reason-icon">✗</div>
+        <div><span style="color:var(--on-surface)">都用 Next.js：</span> <span class="text-muted">Mapbox GL 在 SSR 中有严重兼容性问题；Python 地形脚本集成复杂；地图 SPA 需要精细控制</span></div>
+      </div>
+      <div class="reason-row">
+        <div class="reason-icon">✗</div>
+        <div><span style="color:var(--on-surface)">都用 Nuxt：</span> <span class="text-muted">Nuxt 没有 Payload 那样的自动化管理面板、权限系统、草稿/发布/版本控制、自动生成 API</span></div>
+      </div>
+      <div class="reason-row">
+        <div class="reason-icon">✓</div>
+        <div><span style="color:var(--on-surface)">当前架构：</span> <span class="text-muted">每个框架做它最擅长的事。通过 REST API + JWT 解耦，可独立部署、独立迭代</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 2: ARCHITECTURE ═══ -->
+  <section id="arch" class="section">
+    <div class="section-title">Section 02 — 系统架构（点击节点展开详情）</div>
+
+    <div class="arch-diagram">
+
+      <!-- Database -->
+      <div class="arch-row one">
+        <div class="node db-node" onclick="toggleNode(this)">
+          <div class="node-label">数据层</div>
+          <div class="node-name">PostgreSQL 17</div>
+          <div class="node-tech">
+            <span class="tech-chip">87 张表</span>
+            <span class="tech-chip">17 Collections</span>
+            <span class="tech-chip">avalanche_dev</span>
+          </div>
+          <div class="node-detail">
+            <strong>核心业务表：</strong><br>
+            Forecasts（雪崩预报）· Observations（野外观测）· AvalancheEvents（雪崩事件）<br>
+            WeatherObservations（气象）· Areas（区域）<br><br>
+            <strong>用户与权限：</strong><br>
+            Users · Organizations · OrganizationInvites<br><br>
+            <strong>内容管理：</strong><br>
+            Pages · Posts · Categories · Media<br><br>
+            <strong>连接字符串：</strong><br>
+            <span class="font-mono" style="font-size:0.6875rem">postgresql://postgres:123456@localhost:5432/avalanche_dev</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow-down">↑↓</div>
+
+      <!-- Payload CMS -->
+      <div class="arch-row one">
+        <div class="node cms-node" onclick="toggleNode(this)">
+          <div class="node-label">CMS 层 / API 层</div>
+          <div class="node-name">Payload CMS 3 + Next.js 15</div>
+          <div class="node-tech">
+            <span class="tech-chip">:3002</span>
+            <span class="tech-chip">REST API</span>
+            <span class="tech-chip">GraphQL</span>
+            <span class="tech-chip">Admin Panel</span>
+          </div>
+          <div class="node-detail">
+            <strong>/admin</strong> → Payload 自动生成的管理面板（认证、CRUD、权限）<br><br>
+            <strong>/api/*</strong> → 自动生成的 REST 端点（每个 Collection 都有）<br>
+            /api/forecasts · /api/observations · /api/avalanche-events<br>
+            /api/weather-observations · /api/areas · /api/users<br><br>
+            <strong>/api/graphql</strong> → GraphQL 端点<br><br>
+            <strong>自定义端点：</strong><br>
+            /api/forecasts/home/recent<br>
+            /api/forecasts/weather-observation-options<br>
+            /api/observations/home/recent<br><br>
+            <strong>认证：</strong> JWT Cookie（Bearer token），12小时刷新<br>
+            <strong>权限层级：</strong> adminOnly · authenticated · anyone · 机构级控制
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow-down">↑↓</div>
+
+      <!-- Three consumers -->
+      <div class="arch-row three">
+        <div class="node react-node" onclick="toggleNode(this)">
+          <div class="node-label">公开前台</div>
+          <div class="node-name">Next.js 前台</div>
+          <div class="node-tech">
+            <span class="tech-chip">Server Components</span>
+            <span class="tech-chip">SSR/SSG</span>
+          </div>
+          <div class="node-detail">
+            同一 Next.js 进程内的前台路由：<br>
+            / → 首页<br>
+            /areas → 区域列表<br>
+            /areas/[id] → 区域详情<br>
+            /posts → 博客<br><br>
+            通过 Payload Local API 在服务端直接读取数据（无网络请求）
+          </div>
+        </div>
+
+        <div class="node vue-node" onclick="toggleNode(this)">
+          <div class="node-label">地图/野外操作</div>
+          <div class="node-name">Nuxt 4 地图前端</div>
+          <div class="node-tech">
+            <span class="tech-chip">:3001</span>
+            <span class="tech-chip">Mapbox GL</span>
+            <span class="tech-chip">Three.js</span>
+            <span class="tech-chip">@nuxt/ui</span>
+          </div>
+          <div class="node-detail">
+            通过 REST API 与后端通信：<br>
+            useApiClient.ts → JWT Bearer token<br><br>
+            主要页面：<br>
+            地图主视图 · 观测录入 · 预报编辑<br>
+            气象数据 · 地形分析 · PDF 报告<br><br>
+            特殊能力：Puppeteer（PDF）· Python（地形处理）
+          </div>
+        </div>
+
+        <div class="node" onclick="toggleNode(this)" style="border-left:3px solid var(--on-subtle)">
+          <div class="node-label">外部消费</div>
+          <div class="node-name">第三方 / 未来</div>
+          <div class="node-tech">
+            <span class="tech-chip">REST API</span>
+            <span class="tech-chip">GraphQL</span>
+          </div>
+          <div class="node-detail">
+            Payload 的 API 是通用的，未来可接入：<br>
+            · 移动 App（iOS / Android）<br>
+            · 第三方预报系统<br>
+            · 数据分析平台<br>
+            · 公开数据订阅服务
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 3: DATA FLOW ═══ -->
+  <section id="flow" class="section">
+    <div class="section-title">Section 03 — 关键数据流动</div>
+
+    <div class="flow-grid">
+      <div class="flow-item">
+        <div class="flow-number">01</div>
+        <div>
+          <div class="flow-title">野外观测录入</div>
+          <div class="flow-steps">
+            <div class="flow-step"><span style="color:var(--nuxt-green)">观测员</span></div>
+            <div class="flow-step"><span class="flow-arrow">→</span> Nuxt 野外表单（积雪剖面、稳定性测试、GPS坐标）</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> <span class="method-tag post">POST</span> <span class="code-tag">/api/observations</span></div>
+            <div class="flow-step"><span class="flow-arrow">→</span> Payload 验证 + 权限检查</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> PostgreSQL observations 表</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> status: draft（待审核发布）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-number">02</div>
+        <div>
+          <div class="flow-title">雪崩预报发布</div>
+          <div class="flow-steps">
+            <div class="flow-step"><span style="color:var(--nuxt-green)">预报员在 Nuxt</span> 填写预报（危险等级、雪崩类型、气象数据）</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> <span class="method-tag post">POST</span> <span class="code-tag">/api/forecasts</span> — status: draft</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> <span style="color:var(--payload-orange)">管理员在 /admin</span> 审核</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> <span class="method-tag patch">PATCH</span> <span class="code-tag">/api/forecasts/{id}</span> — status: published</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> beforeChange hook 同步 is_published: true</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> 公众可见（anyone 权限）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-number">03</div>
+        <div>
+          <div class="flow-title">公众查看预报</div>
+          <div class="flow-steps">
+            <div class="flow-step"><span style="color:var(--on-subtle)">访客访问</span> <span class="code-tag">localhost:3002/areas</span></div>
+            <div class="flow-step"><span class="flow-arrow">→</span> Next.js Server Component 直接调用 Payload Local API</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> <span class="method-tag get">GET</span> 已发布预报（status=published）</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> SSR 渲染 HTML（SEO 友好）</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> 展示危险等级 + EAWS 色彩标识</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-number">04</div>
+        <div>
+          <div class="flow-title">地图数据加载</div>
+          <div class="flow-steps">
+            <div class="flow-step">Nuxt 地图页面初始化</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> <span class="method-tag get">GET</span> <span class="code-tag">/api/areas?where[isActive][equals]=true</span></div>
+            <div class="flow-step"><span class="flow-arrow">→</span> 加载区域 GeoJSON 边界多边形</div>
+            <div class="flow-step"><span class="flow-arrow">→</span> <span class="method-tag get">GET</span> <span class="code-tag">/api/forecasts/home/recent</span></div>
+            <div class="flow-step"><span class="flow-arrow">→</span> <span class="method-tag get">GET</span> <span class="code-tag">/api/avalanche-events?sort=-event_date</span></div>
+            <div class="flow-step"><span class="flow-arrow">→</span> Mapbox GL 渲染：边界 + 危险等级色 + 事件点</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth flow -->
+    <div class="card mt-4">
+      <div class="card-title">认证流程（共享 JWT）</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;font-family:var(--font);font-size:0.75rem">
+        <div>
+          <div style="color:var(--on-subtle);margin-bottom:0.4rem">登录</div>
+          <span class="method-tag post">POST</span> /api/users/login<br>
+          <span style="color:var(--on-subtle)">{email, password}</span><br>
+          → Set-Cookie: payload-token
+        </div>
+        <div>
+          <div style="color:var(--on-subtle);margin-bottom:0.4rem">API 请求</div>
+          Nuxt 读 localStorage<br>
+          payload-token<br>
+          → Authorization: JWT {token}
+        </div>
+        <div>
+          <div style="color:var(--on-subtle);margin-bottom:0.4rem">自动刷新</div>
+          12小时 TTL<br>
+          到期前自动续期<br>
+          → 无感续期
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 4: DESIGN SYSTEM ═══ -->
+  <section id="ds" class="section">
+    <div class="section-title">Section 04 — Design System 集成层</div>
+
+    <!-- Flow -->
+    <div class="ds-flow">
+      <div class="ds-node" style="border-left:3px solid #f5d327">
+        <div class="ds-node-icon">📐</div>
+        <div class="ds-node-title">Token 源</div>
+        <div class="ds-node-sub">tokens/<br>avalanche.json<br>colors.json<br>spacing.json<br>typography.json<br>elevation.json</div>
+        <div class="ds-connect">→</div>
+      </div>
+      <div class="ds-node" style="border-left:3px solid var(--tailwind)">
+        <div class="ds-node-icon">🎨</div>
+        <div class="ds-node-title">主题 CSS</div>
+        <div class="ds-node-sub">themes/<br>light.css (:root)<br>dark.css<br>([data-theme='dark'])</div>
+        <div class="ds-connect">→</div>
+      </div>
+      <div class="ds-node" style="border-left:3px solid var(--react-blue)">
+        <div class="ds-node-icon">⚛</div>
+        <div class="ds-node-title">Next.js 适配</div>
+        <div class="ds-node-sub">platform/<br>next-tailwind.css<br>Tailwind v4<br>@theme inline<br>CSS 变量→工具类</div>
+        <div class="ds-connect">→</div>
+      </div>
+      <div class="ds-node" style="border-left:3px solid var(--nuxt-green)">
+        <div class="ds-node-icon">🟢</div>
+        <div class="ds-node-title">Nuxt 适配</div>
+        <div class="ds-node-sub">platform/<br>nuxt-ui.ts<br>@nuxt/ui theme<br>color prop 映射</div>
+      </div>
+    </div>
+
+    <!-- Token Preview: Danger Scale -->
+    <div class="mt-6">
+      <div class="section-title">EAWS 危险等级 Token（avalanche.json — 最核心资产）</div>
+      <div class="token-grid">
+        <div class="token-item">
+          <div class="token-swatch" style="background:#78b943"></div>
+          <div class="token-info">
+            <div class="token-name">danger.low</div>
+            <div class="token-value">#78b943 · Level 1 · 低</div>
+          </div>
+        </div>
+        <div class="token-item">
+          <div class="token-swatch" style="background:#f5d327"></div>
+          <div class="token-info">
+            <div class="token-name">danger.moderate</div>
+            <div class="token-value">#f5d327 · Level 2 · 中</div>
+          </div>
+        </div>
+        <div class="token-item">
+          <div class="token-swatch" style="background:#f08533"></div>
+          <div class="token-info">
+            <div class="token-name">danger.considerable</div>
+            <div class="token-value">#f08533 · Level 3 · 较高</div>
+          </div>
+        </div>
+        <div class="token-item">
+          <div class="token-swatch" style="background:#d64545"></div>
+          <div class="token-info">
+            <div class="token-name">danger.high</div>
+            <div class="token-value">#d64545 · Level 4 · 高</div>
+          </div>
+        </div>
+        <div class="token-item">
+          <div class="token-swatch" style="background:#5e2d79"></div>
+          <div class="token-info">
+            <div class="token-name">danger.extreme</div>
+            <div class="token-value">#5e2d79 · Level 5 · 极高</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:0.75rem;font-family:var(--font);font-size:0.6875rem;color:var(--on-subtle)">
+        ⚠ 以上颜色为 EAWS 国际行业标准色。不可修改、不可主题化、不得用于装饰目的。
+      </div>
+    </div>
+
+    <!-- Semantic Token Preview -->
+    <div class="mt-6">
+      <div class="section-title">AI 规则文件结构（ai-rules/）</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.75rem">
+        <div class="card">
+          <div class="card-title">SYSTEM.md</div>
+          <div class="text-xs text-muted" style="line-height:1.6">所有 AI 的系统提示入口。<br>双框架架构说明、禁止事项、读取顺序</div>
+        </div>
+        <div class="card" style="border-top:2px solid var(--danger-high)">
+          <div class="card-title">frontend-rules.md</div>
+          <div class="text-xs text-muted" style="line-height:1.6">绝对禁止事项。<br>环境约束（手套、强光）。<br>色彩语义规则。</div>
+        </div>
+        <div class="card" style="border-top:2px solid var(--tailwind)">
+          <div class="card-title">component-rules.md</div>
+          <div class="text-xs text-muted" style="line-height:1.6">Danger Panel、Forecast Module、Map、Form 的具体规范</div>
+        </div>
+        <div class="card">
+          <div class="card-title">tailwind-conventions.md</div>
+          <div class="text-xs text-muted" style="line-height:1.6">后端 Next.js 的<br>Tailwind v4 写法约束</div>
+        </div>
+        <div class="card">
+          <div class="card-title">nuxtui-conventions.md</div>
+          <div class="text-xs text-muted" style="line-height:1.6">前端 Nuxt 的<br>@nuxt/ui 写法约束</div>
+        </div>
+        <div class="card">
+          <div class="card-title">component-checklist.md</div>
+          <div class="text-xs text-muted" style="line-height:1.6">写组件前的<br>逐项验证清单</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 5: LOGGING ═══ -->
+  <section id="log" class="section">
+    <div class="section-title">Section 05 — 双轨日志系统</div>
+
+    <p class="text-sm text-muted mb-4">
+      AI 每次会话没有跨会话记忆。日志系统解决这个问题。<br>
+      两个读者，两种格式，同一信息源。
+    </p>
+
+    <div class="log-split">
+      <!-- AI Log -->
+      <div class="log-card log-ai">
+        <div class="log-header">
+          <div class="log-header-icon">🤖</div>
+          <div>
+            <div class="log-header-title">AI 日志 — JSONL</div>
+            <div class="log-header-sub">结构化 · 机器可查询 · append-only</div>
+          </div>
+        </div>
+        <div class="log-content">
+          <div class="json-line">{</div>
+          <div class="json-line">&nbsp;&nbsp;<span class="json-key">"ts"</span>: <span class="json-str">"2026-05-11T10:00:00Z"</span>,</div>
+          <div class="json-line">&nbsp;&nbsp;<span class="json-key">"session"</span>: <span class="json-str">"claude-sonnet-4-6"</span>,</div>
+          <div class="json-line">&nbsp;&nbsp;<span class="json-key">"type"</span>: <span class="json-str">"design"</span>,</div>
+          <div class="json-line">&nbsp;&nbsp;<span class="json-key">"action"</span>: <span class="json-str">"create"</span>,</div>
+          <div class="json-line">&nbsp;&nbsp;<span class="json-key">"platform"</span>: <span class="json-str">"shared"</span>,</div>
+          <div class="json-line">&nbsp;&nbsp;<span class="json-key">"file"</span>: <span class="json-str">"tokens/avalanche.json"</span>,</div>
+          <div class="json-line">&nbsp;&nbsp;<span class="json-key">"tokens_used"</span>: <span class="json-arr">[]</span>,</div>
+          <div class="json-line">&nbsp;&nbsp;<span class="json-key">"rules_checked"</span>: <span class="json-arr">["frontend-rules"]</span>,</div>
+          <div class="json-line">&nbsp;&nbsp;<span class="json-key">"violations"</span>: <span class="json-arr">[]</span>,</div>
+          <div class="json-line">&nbsp;&nbsp;<span class="json-key">"note"</span>: <span class="json-str">"建立EAWS标准危险等级token"</span></div>
+          <div class="json-line">}</div>
+          <div style="margin-top:0.5rem;color:oklch(0.4 0 0)">{"ts":"2026-05-11T10:02:00Z","type":"design","action":"create","file":"guidelines/design-principles.md",...}</div>
+        </div>
+      </div>
+
+      <!-- Dev Log -->
+      <div class="log-card log-dev">
+        <div class="log-header">
+          <div class="log-header-icon">👷</div>
+          <div>
+            <div class="log-header-title">开发者日志 — Markdown</div>
+            <div class="log-header-sub">叙述性 · 人类可读 · 按会话整理</div>
+          </div>
+        </div>
+        <div class="log-content">
+          <div class="md-h2">## 2026-05-11 — Design System 建立</div>
+          <div style="margin-top:0.5rem">
+            <span class="md-bold">AI</span>: <span class="md-muted">Claude Sonnet 4.6</span><br>
+            <span class="md-bold">范围</span>: <span class="md-muted">design-system/（新建）</span>
+          </div>
+          <div style="margin-top:0.75rem" class="md-h2">### 做了什么</div>
+          <div class="md-item">- 建立 5 个 token 文件</div>
+          <div class="md-item">- 写 avalanche.json（EAWS 标准）</div>
+          <div class="md-item">- 写 design-principles.md（灵魂文件）</div>
+          <div class="md-item">- 写 ai-rules/ 全套规则</div>
+          <div style="margin-top:0.75rem" class="md-h2">### 关键决策</div>
+          <div class="md-item">- EAWS 色保持 hex 不转 OKLCh</div>
+          <div class="md-item">- 删除旧 color.json，重建为语义命名</div>
+          <div style="margin-top:0.75rem" class="md-h2">### 下次 AI 需要知道</div>
+          <div class="md-item">- avalanche.json 是最高优先级 token</div>
+          <div class="md-item">- 危险色不得用于装饰</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- File Structure -->
+    <div class="log-struct">
+      <span class="dir">project-brain/logs/</span><br>
+      ├── <span class="file">README.md</span>         <span class="comment">← 日志系统说明（AI和人都读）</span><br>
+      ├── <span class="dir">ai/</span><br>
+      │   ├── <span class="file">changes.jsonl</span>  <span class="comment">← 文件变更日志（append-only）</span><br>
+      │   ├── <span class="file">decisions.jsonl</span> <span class="comment">← 架构/设计决策</span><br>
+      │   └── <span class="file">warnings.jsonl</span>  <span class="comment">← 冲突/违规记录</span><br>
+      └── <span class="dir">dev/</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;├── <span class="file">changelog.md</span>  <span class="comment">← 叙述性日志（按会话）</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;└── <span class="file">decisions.md</span>  <span class="comment">← 决策汇总（可读版）</span>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="mt-4">
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:0.8125rem;font-family:var(--font)">
+          <thead>
+            <tr style="border-bottom:2px solid var(--divider)">
+              <th style="text-align:left;padding:0.5rem 1rem 0.5rem 0;color:var(--on-subtle);font-weight:500">维度</th>
+              <th style="text-align:left;padding:0.5rem 1rem;color:var(--tailwind)">AI 日志</th>
+              <th style="text-align:left;padding:0.5rem 0 0.5rem 1rem;color:var(--nuxt-green)">开发者日志</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--divider)">
+              <td style="padding:0.5rem 1rem 0.5rem 0;color:var(--on-subtle)">格式</td>
+              <td style="padding:0.5rem 1rem">JSONL（结构化）</td>
+              <td style="padding:0.5rem 0 0.5rem 1rem">Markdown（叙述性）</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--divider)">
+              <td style="padding:0.5rem 1rem 0.5rem 0;color:var(--on-subtle)">目的</td>
+              <td style="padding:0.5rem 1rem">快速恢复上下文</td>
+              <td style="padding:0.5rem 0 0.5rem 1rem">理解发生了什么</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--divider)">
+              <td style="padding:0.5rem 1rem 0.5rem 0;color:var(--on-subtle)">查询方式</td>
+              <td style="padding:0.5rem 1rem">grep / jq 过滤</td>
+              <td style="padding:0.5rem 0 0.5rem 1rem">人眼扫描</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--divider)">
+              <td style="padding:0.5rem 1rem 0.5rem 0;color:var(--on-subtle)">粒度</td>
+              <td style="padding:0.5rem 1rem">每个文件操作一条</td>
+              <td style="padding:0.5rem 0 0.5rem 1rem">每次会话一个条目</td>
+            </tr>
+            <tr>
+              <td style="padding:0.5rem 1rem 0.5rem 0;color:var(--on-subtle)">关键字段</td>
+              <td style="padding:0.5rem 1rem">type · tokens_used · violations</td>
+              <td style="padding:0.5rem 0 0.5rem 1rem">做了什么 · 为什么 · 下次需知</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleNode(el) {
+    const wasSelected = el.classList.contains('selected');
+    document.querySelectorAll('.node').forEach(n => n.classList.remove('selected'));
+    if (!wasSelected) el.classList.add('selected');
+  }
+</script>
+</body>
+</html>

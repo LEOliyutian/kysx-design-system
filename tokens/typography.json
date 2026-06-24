@@ -1,0 +1,75 @@
+{
+  "_meta": {
+    "note": "字体 token。后端（Next.js）通过 next/font 注入 CSS 变量，前端（Nuxt）在 @theme static 中定义。"
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": {
+        "next": "var(--font-geist-sans), 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif",
+        "nuxt": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif",
+        "package": "geist (npm) — GeistSans from 'geist/font/sans'",
+        "comment": "正文字体：Geist（已安装，Vercel 官方字体）。数字等宽渲染优秀，适合危险等级/温度/坐标显示。中文 fallback 到系统字体"
+      },
+      "mono": {
+        "next": "var(--font-geist-mono)",
+        "nuxt": "'JetBrains Mono', 'Fira Code', ui-monospace, monospace",
+        "package": "geist (npm) — GeistMono from 'geist/font/mono'",
+        "comment": "等宽字体：Geist Mono。用于数值数据、坐标、代码"
+      }
+    },
+    "fontSize": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.25rem",
+      "2xl": "1.5rem",
+      "3xl": "1.875rem",
+      "4xl": "2.25rem"
+    },
+    "fontWeight": {
+      "normal": "400",
+      "medium": "500",
+      "semibold": "600",
+      "bold": "700"
+    },
+    "lineHeight": {
+      "tight": "1.2",
+      "normal": "1.5",
+      "relaxed": "1.65",
+      "comment": "三级行高系统。tight 用于标题，normal 用于正文，relaxed 用于长描述段落"
+    },
+    "letterSpacing": {
+      "tight": "-0.02em",
+      "normal": "0em",
+      "wide": "0.04em",
+      "wider": "0.10em",
+      "comment": "字间距 token。wide 用于导航项/section label，wider 用于全大写辅助标签"
+    },
+    "headingReset": {
+      "comment": "后端 globals.css 将所有 h1-h6 的 font-weight 和 font-size 重置为 unset，由 Tailwind 工具类控制"
+    },
+    "fontFeatureSettings": {
+      "body": "\"ss01\", \"cv11\"",
+      "numbers": "\"tnum\", \"cv11\"",
+      "comment": "body 启用 ss01/cv11；数值列使用 tnum（等宽数字）"
+    },
+    "fontSmoothing": {
+      "value": "-webkit-font-smoothing: antialiased",
+      "comment": "body 全局抗锯齿"
+    },
+    "transition": {
+      "standard": "220ms cubic-bezier(0.22, 1, 0.36, 1)",
+      "comment": "UI 过渡唯一批准的 easing。用于 hover、展开、主题切换等所有状态变化"
+    },
+    "bodyReadable": {
+      "letterSpacing": "0.02em",
+      "lineHeight": "1.7",
+      "wordSpacing": "0.04em",
+      "fontSize": "18px",
+      "cssClass": ".body-readable",
+      "appliesTo": "nuxt (konyu-web)",
+      "comment": "适用于首页「风险概述」等文字密集的正文段落。使阅读更轻松，减少眼疲劳。对应 app/assets/css/main.css 中的 .body-readable"
+    }
+  }
+}
